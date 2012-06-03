@@ -101,3 +101,5 @@ Update is used to update the values in the database table that a class is mapped
             transaction.Commit();
         }
     }
+
+Next: [Querying](Querying)
