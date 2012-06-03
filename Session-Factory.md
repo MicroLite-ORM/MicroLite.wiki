@@ -21,3 +21,5 @@ You can call the configuration process multiple times if you need to target diff
                 .CreateSessionFactory();
         }
     }
+
+Next: [Querying](Querying)
