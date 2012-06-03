@@ -36,7 +36,7 @@ It is also possible to hard code the connection string and provider:
 
 ## Configuring Table & Column Mappings
 
-The mapping of a class to a table and the class properties to the corresponding columns is done using attributes. There are a number of assumptions which MicroLite makes which you may be able to take advantage of to reduce the number of attributes you need to supply.
+The mapping of a class to a table and the class properties to the corresponding columns is done using attributes. There are a number of assumptions made by MicroLite which you may be able to take advantage of to reduce the number of attributes you need to apply.
 
 * The name of the class will be used as the target table name and the schema will be the database default ('dbo' for MsSql).
 * The identifier strategy is DbGenerated and the identifier property named either Id or {ClassName}Id.
