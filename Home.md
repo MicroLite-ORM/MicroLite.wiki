@@ -1,3 +1,3 @@
 Welcome to the MicroLite wiki!
 
-[Getting Started](Getting%20Started)
+[Getting Started][Getting%20Started]
