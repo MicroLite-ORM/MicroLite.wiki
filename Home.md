@@ -1,3 +1,3 @@
 Welcome to the MicroLite wiki!
 
-[Getting Started](Getting-Started)
+[Getting Started](https://github.com/TrevorPilley/MicroLite/wiki/Getting-Started)
