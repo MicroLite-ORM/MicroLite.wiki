@@ -1,12 +1,10 @@
-Querying
-
 The best and most efficient way to query data from a SQL database is by writing an SQL query. Therefore, MicroLite ORM does not provide any custom query language, OO facade or Linq provider. These always have limitations and ultimately just end up producing SQL anyway. It is always more performant to simply write the SQL statement.
 
-Any queries that MicroLite generates are parameterised and it is recommended that all user created queries are parameterised. MicroLite will always generate parameters as @p0, @p1, @p2 etc. It is recommended that you use the same syntax unless you are calling a stored procedure in which case you would need to specify the parameter names.
+Any queries that MicroLite generates are parameterised and it is recommended that all user created queries are parameterised. MicroLite will always generate parameters as `@p0`, `@p1`, `@p2` etc. It is recommended that you use the same syntax unless you are calling a stored procedure in which case you would need to specify the parameter names.
 
-The MicroLite SqlQuery object encapsulates the query text and any parameter values required for the query.
+The MicroLite `SqlQuery` object encapsulates the query text and any parameter values required for the query.
 
-In all queries (including those shown using SqlBuilder, the SQL statement (select list, where clause & order by) should always refer to the column names in the table, not the property names.
+_NOTE: In all queries (including those shown using `SqlBuilder`, the SQL statement (select list, where clause & order by) should always refer to the column names in the table, not the property names._
 
 A basic query with no parameters.
 
@@ -41,7 +39,7 @@ To use it, you can then call
 
 There are times when you need to add additional constraints to a query (e.g. when performing a search on varying input combinations). To make this easier, MicroLite includes a SqlBuilder class which can be used to easily build up a query conditionally.
 
-To use the SqlBuilder, add a using statement for the namespace it lives in `using MicroLite.Query;`
+To use the `SqlBuilder`, add a using statement for the namespace it lives in `using MicroLite.Query;`
 
 You can then write queries as follows:
 
@@ -75,9 +73,9 @@ There is also a convenience method to pre specify all columns and the table name
 
 There are a few things to note and understand about the SqlBuilder.
 
-* Although we have gone through the fluent api in a single chain, we could pass the result of Select().From().Where() to other methods to conditionally append values.
-* The fluent API will return the valid options after each method call, when you have built up the query, call .ToSqlQuery() to return the query as an SqlQuery (the type shown in the examples above).
-* The parameters are named @pX where X is the zero indexed position of the argument value in the argument parameters.
+* Although we have gone through the fluent api in a single chain, we could pass the result of `Select().From().Where()` to other methods to conditionally append values.
+* The fluent API will return the valid options after each method call, when you have built up the query, call `.ToSqlQuery()` to return the query as an `SqlQuery` (the type shown in the examples above).
+* The parameters are named `@pX` where X is the zero indexed position of the argument value in the argument parameters.
 * Each time we add to the where clause, we start at zero again.
 * We can refer to the same argument value multiple times
 
@@ -85,7 +83,7 @@ There are a few things to note and understand about the SqlBuilder.
 
     .Where("Name LIKE @p0 OR @p0 IS NULL", customerName)
 
-* .AndWhere() will AND the criteria, there is also an .OrWhere() which will OR the criteria however it is important to understand that these are all appended.
+* `.AndWhere()` will AND the criteria, there is also an `.OrWhere()` which will OR the criteria however it is important to understand that these are all appended.
 
 So the following query
 
