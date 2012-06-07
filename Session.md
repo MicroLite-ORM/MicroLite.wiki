@@ -1,4 +1,4 @@
-The `ISession` is the entry point to the database for user code. It exposes the methods to perform basic CRUD operations for objects. To ensure that all resources and connections are properly cleaned up, ensure that each `ISession` is disposed correctly. The API is kept intentionally small to make it easy to use. Some more advanced operations are exposed under the `ISession.Advanced` property.
+The `ISession` is the entry point to the database for user code. It exposes the methods to perform basic CRUD operations for objects. To ensure that all resources and connections are properly cleaned up, ensure that each `ISession` is disposed correctly. The API is kept intentionally small to make it easy to use. Some more advanced operations are exposed under the [ISession.Advanced](Session Advanced) property.
 
 ## Delete
 
