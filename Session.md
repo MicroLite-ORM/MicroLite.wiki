@@ -1,4 +1,4 @@
-The ISession is the entry point to the database for user code. It exposes the methods to perform basic CRUD operations from objects. To ensure that all resources and connections are properly cleaned up, ensure that each ISession is disposed correctly. The API is kept intentionally small to make it easy to use. Some more advanced operations are exposed under the ISession.Advanced property.
+The `ISession` is the entry point to the database for user code. It exposes the methods to perform basic CRUD operations for objects. To ensure that all resources and connections are properly cleaned up, ensure that each `ISession` is disposed correctly. The API is kept intentionally small to make it easy to use. Some more advanced operations are exposed under the `ISession.Advanced` property.
 
 ## Delete
 
@@ -25,7 +25,7 @@ This will result in a SQL statement being generated to delete the row from the t
 
 ## Fetch
 
-Fetch returns the results of the query in an IList<T>. Since this could result in a large number of objects being returned, it is suggested that Fetch is used to retrieve associated data (e.g. the invoices for a customer, or comments for a blog post).
+Fetch returns the results of the query in an IList<T>. Since this could result in a large number of objects being returned, it is suggested that Fetch is used to retrieve associated data (e.g. the invoices for a customer, or comments for a blog post) rather than searching.
 
 _Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values)._
 
@@ -38,7 +38,7 @@ _Note - Objects will be populated based upon the values in the select list which
 
 ## Insert
 
-Insert is used to insert a record into the database table that a class is mapped to, pushing the property values into the correct columns. If you have used the DbGenerated strategy, the identifier value on the object will be updated. If you are using Assigned, you should specify the identifier before inserting.
+Insert is used to insert a record into the database table that a class is mapped to, pushing the property values into the correct columns. If you have used the `DbGenerated` strategy, the identifier value on the object will be updated. If you are using Assigned, you should specify the identifier before inserting.
 
     using (var session = sessionFactory.OpenSession())
     {
@@ -60,7 +60,7 @@ Insert is used to insert a record into the database table that a class is mapped
 
 ## Paged
 
-Paged will take a SqlQuery and rewrites it so that you can easily create paged results. Paged supports WHERE and ORDER BY clauses when generating the paged query. Since Paged will always return a subset of the possible results, it is ideally suited for searching where only the required records are returned.
+Paged will take a SqlQuery and rewrites it so that you can easily create paged results. Paged supports WHERE and ORDER BY clauses when generating the paged query. Since Paged will always return a subset of the full result set, it is ideally suited for searching.
 
 _Note - As with Fetch, the objects returned will be populated based upon the values in the select criteria._
 
