@@ -18,3 +18,5 @@ If you only have the identifier value (e.g. in a WcfService or MVC Controller), 
 ## Execute
 
 ## ExecuteScalar
+
+Next: [Querying](Querying)
