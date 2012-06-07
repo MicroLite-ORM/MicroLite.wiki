@@ -2,9 +2,15 @@ Logging support in MicroLite is completely abstracted from the actual logging fr
 
 To ease the configuration of logging, there are currently extension packages for MicroLite to use Log4Net or NLog (probably the 2 most popular logging frameworks for .net). To use either of these, simply install the MicroLite.Extensions.Log4Net or MicroLite.Extensions.NLog package. You then simply call the `.WithLog4Net()` or `.WithNLog()` method in your configuration code:
 
-    Configure
-        .Extensions()
-        .WithLog4Net(); // or .WithNLog();
+    using MicroLite;
+    using MicroLite.Configuration;
+
+    static void Main(string[] args)
+    {
+        Configure
+            .Extensions()
+            .WithLog4Net(); // or .WithNLog();
+    }
 
 It is recommended that you set the logger before any other extensions to give them the opportunity to write to the log.
 
