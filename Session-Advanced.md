@@ -1,4 +1,4 @@
-The ISession also exposes an advanced property which exposes some additional methods.
+The [ISession](Session) also exposes an advanced property which exposes some additional methods.
 
 ## Delete by Identifier
 
