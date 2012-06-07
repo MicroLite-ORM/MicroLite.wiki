@@ -103,3 +103,5 @@ you would need to construct the query as follows:
 
     .Where("Name = @p0", "Fred")
     .AndWhere("StatusId = @p0 OR StatusId = @p1", CustomerStatus.Active, CustomerStatus.Disabled)
+
+Next: [Logging](Logging)
