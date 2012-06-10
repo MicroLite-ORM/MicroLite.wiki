@@ -1,3 +1,11 @@
+### 1.0.0-alpha5
+Released: 10th June 2012
+
+**Changes**
+* Fixed issue 7 - ObjectBuilder throws exception converting int to nullable int
+
+***
+
 ### 1.0.0-alpha4
 Released: 10th June 2012
 
