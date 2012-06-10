@@ -4,6 +4,8 @@ Released: 10th June 2012
 **Changes**
 * Fixed issue 2 - ObjectInfo throws exception if identifier property is a reference type
 
+***
+
 ### 1.0.0-alpha2
 Released: 8th June 2012
 
