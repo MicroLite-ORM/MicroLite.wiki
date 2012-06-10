@@ -1,3 +1,11 @@
+### 1.0.0-alpha4
+Released: 10th June 2012
+
+**Changes**
+* Fixed issue 6 - The argument count check needs to cater for the same argument being used multiple times
+
+***
+
 ### 1.0.0-alpha3
 Released: 10th June 2012
 
