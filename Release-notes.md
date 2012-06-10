@@ -1,3 +1,11 @@
+### 1.0.0-alpha6
+Released: 10th June 2012
+
+**Changes**
+* Fixed issue 8 - ObjectBuilder throws exception converting DBNull to nullable ValueType
+
+***
+
 ### 1.0.0-alpha5
 Released: 10th June 2012
 
