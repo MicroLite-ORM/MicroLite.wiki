@@ -17,3 +17,9 @@ It is recommended that you set the logger before any other extensions to give th
 The log4net and NLog extensions assume that any configuration of the logging framework is done before they are registered with MicroLite. They do not setup any configuration themselves.
 
 To find out more about extensions, check out the [Extensions](Extensions) guide.
+
+The details for the MicroLite logging extensions can be found at:
+
+[MicroLite.Extensions.Log4Net wiki](https://github.com/TrevorPilley/MicroLite.Extensions.Log4Net/wiki)
+
+[MicroLite.Extensions.NLog wiki](https://github.com/TrevorPilley/MicroLite.Extensions.NLog/wiki)
