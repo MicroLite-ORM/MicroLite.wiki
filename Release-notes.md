@@ -2,7 +2,8 @@
 Released: 12th June 2012
 
 **Changes**
-* Fixed issue 9 - Identifier property value should be included on insert for IdentifierStrategy.Assigned
+* Fixed issue 9 - Identifier property value should be included on insert for IdentifierStrategy.Assigned.
+* **Breaking** Renamed `IdentifierStrategy.DbGenerated` to `IdentifierStrategy.Identity` for future proofing.
 
 ***
 
@@ -10,7 +11,7 @@ Released: 12th June 2012
 Released: 10th June 2012
 
 **Changes**
-* Fixed issue 8 - ObjectBuilder throws exception converting DBNull to nullable ValueType
+* Fixed issue 8 - ObjectBuilder throws exception converting DBNull to nullable ValueType.
 
 ***
 
@@ -18,7 +19,7 @@ Released: 10th June 2012
 Released: 10th June 2012
 
 **Changes**
-* Fixed issue 7 - ObjectBuilder throws exception converting int to nullable int
+* Fixed issue 7 - ObjectBuilder throws exception converting int to nullable int.
 
 ***
 
@@ -26,7 +27,7 @@ Released: 10th June 2012
 Released: 10th June 2012
 
 **Changes**
-* Fixed issue 6 - The argument count check needs to cater for the same argument being used multiple times
+* Fixed issue 6 - The argument count check needs to cater for the same argument being used multiple times.
 
 ***
 
@@ -34,7 +35,7 @@ Released: 10th June 2012
 Released: 10th June 2012
 
 **Changes**
-* Fixed issue 2 - ObjectInfo throws exception if identifier property is a reference type
+* Fixed issue 2 - ObjectInfo throws exception if identifier property is a reference type.
 
 ***
 
