@@ -38,7 +38,7 @@ _Note - Objects will be populated based upon the values in the select list which
 
 ## Insert
 
-Insert is used to insert a record into the database table that a class is mapped to, pushing the property values into the correct columns. If you have used the `DbGenerated` strategy, the identifier value on the object will be updated. If you are using `Assigned`, you should specify the identifier before inserting.
+Insert is used to insert a record into the database table that a class is mapped to, pushing the property values into the correct columns. If you have used the `Identity` strategy, the identifier value on the object will be updated. If you are using `Assigned`, you should specify the identifier before inserting.
 
     using (var session = sessionFactory.OpenSession())
     {
