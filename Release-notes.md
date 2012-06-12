@@ -1,3 +1,11 @@
+### 1.0.0-alpha7
+Released: 12th June 2012
+
+**Changes**
+* Fixed issue 9 - Identifier property value should be included on insert for IdentifierStrategy.Assigned
+
+***
+
 ### 1.0.0-alpha6
 Released: 10th June 2012
 
