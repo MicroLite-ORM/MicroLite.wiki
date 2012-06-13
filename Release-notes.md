@@ -2,7 +2,7 @@
 Released: 12th June 2012
 
 **Changes**
-* Fixed issue 9 - Identifier property value should be included on insert for IdentifierStrategy.Assigned.
+* Fixed issue 11 - Identifier property value should be included on insert for IdentifierStrategy.Assigned.
 * **Breaking** Renamed `IdentifierStrategy.DbGenerated` to `IdentifierStrategy.Identity` for future proofing.
 
 ***
