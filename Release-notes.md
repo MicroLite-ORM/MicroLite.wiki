@@ -1,3 +1,16 @@
+### 1.0.0-beta
+Released: 17th June 2012
+
+**Changes**
+* Issue #12 - Add an IdentifierStrategy for GUID.
+* Issue #14 - SqlQuery should implement .Equals().
+* Issue #15 - Increase log level for SQL command text to Info.
+* Issue #18 - Object cannot be cast from DBNull to other types.
+* Issue #19 - Null strings in a column result in empty strings in the property.
+* Issue #20 - **Breaking** Move attributes into MicroLite.Mapping
+
+***
+
 ### 1.0.0-alpha7
 Released: 12th June 2012
 
