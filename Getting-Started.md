@@ -12,22 +12,22 @@ The mapping of a class to a table and the class properties to the corresponding 
 
 Of course these behaviours can be overridden as necessary as follows:
 
-If you need to specify an alternative table name or namespace, add the `MicroLite.TableAttribute` to the class. The reason to include the schema and the table name is to allow for the full qualification of the table (e.g. to differentiate between Sales.Customer and Marketing.Customer).
+If you need to specify an alternative table name or namespace, add the `MicroLite.Mapping.TableAttribute` to the class. The reason to include the schema and the table name is to allow for the full qualification of the table (e.g. to differentiate between Sales.Customer and Marketing.Customer).
 
     [Table(schema: "Sales", name: "Customers")]
     public class Customer { }
 
-To specify the property which maps to the identifier column in the table or to use a different identifier strategy, add the `MicroLite.IdentifierAttribute` to the property.
+To specify the property which maps to the identifier column in the table or to use a different identifier strategy, add the `MicroLite.Mapping.IdentifierAttribute` to the property.
 
     [Identifier(IdentifierStrategy.Identity)]
     public int Id { get; set; }
 
-To specify an alternative column name, add the `MicroLite.ColumnAttribute` to the property.
+To specify an alternative column name, add the `MicroLite.Mapping.ColumnAttribute` to the property.
 
     [Column("StatusId")]
     public CustomerStatus Status { get; set; }
 
-To ignore a property which has a get and set, add the `MicroLite.IgnoreAttribute` to the property.
+To ignore a property which has a get and set, add the `MicroLite.Mapping.IgnoreAttribute` to the property.
 
     [Ignore]
     public string TemporaryNotes { get; set; }
