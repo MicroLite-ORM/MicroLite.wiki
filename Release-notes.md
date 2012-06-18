@@ -1,3 +1,13 @@
+### 1.0.0-rc1
+Released: 18th June 2012
+
+**Changes**
+* Issue #21 - Committing transaction should close connection.
+
+Configuration changes
+
+***
+
 ### 1.0.0-beta
 Released: 17th June 2012
 
