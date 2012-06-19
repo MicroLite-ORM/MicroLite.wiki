@@ -1,3 +1,12 @@
+### 1.0.0-rc2
+Released: 19th June 2012
+
+**Changes**
+
+Updates to transaction management.
+
+***
+
 ### 1.0.0-rc1
 Released: 18th June 2012
 
