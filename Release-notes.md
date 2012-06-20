@@ -1,3 +1,14 @@
+### 1.0.0-rc3
+Released: 20th June 2012
+
+**Changes**
+* Fixed issue #23 - Configure.cs setting this.options.ConnectionName line 109
+* Small change to enable more simple configuration when using MicroLite.Extensions.Mvc
+
+**THIS IS THE LAST PLANNED BUILD PRIOR TO 1.0.0**
+
+***
+
 ### 1.0.0-rc2
 Released: 19th June 2012
 
