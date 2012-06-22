@@ -1,4 +1,11 @@
-### 1.0.0-rc3
+### 1.0.0
+Released: 22nd June 2012
+
+No changes above 1.0.0-rc3.
+
+***
+
+### _1.0.0-rc3_
 Released: 20th June 2012
 
 **Changes**
@@ -9,7 +16,7 @@ Released: 20th June 2012
 
 ***
 
-### 1.0.0-rc2
+### _1.0.0-rc2_
 Released: 19th June 2012
 
 **Changes**
@@ -18,7 +25,7 @@ Updates to transaction management.
 
 ***
 
-### 1.0.0-rc1
+### _1.0.0-rc1_
 Released: 18th June 2012
 
 **Changes**
@@ -28,7 +35,7 @@ Configuration changes
 
 ***
 
-### 1.0.0-beta
+### _1.0.0-beta_
 Released: 17th June 2012
 
 **Changes**
@@ -41,7 +48,7 @@ Released: 17th June 2012
 
 ***
 
-### 1.0.0-alpha7
+### _1.0.0-alpha7_
 Released: 12th June 2012
 
 **Changes**
@@ -50,7 +57,7 @@ Released: 12th June 2012
 
 ***
 
-### 1.0.0-alpha6
+### _1.0.0-alpha6_
 Released: 10th June 2012
 
 **Changes**
@@ -58,7 +65,7 @@ Released: 10th June 2012
 
 ***
 
-### 1.0.0-alpha5
+### _1.0.0-alpha5_
 Released: 10th June 2012
 
 **Changes**
@@ -66,7 +73,7 @@ Released: 10th June 2012
 
 ***
 
-### 1.0.0-alpha4
+### _1.0.0-alpha4_
 Released: 10th June 2012
 
 **Changes**
@@ -74,7 +81,7 @@ Released: 10th June 2012
 
 ***
 
-### 1.0.0-alpha3
+### _1.0.0-alpha3_
 Released: 10th June 2012
 
 **Changes**
@@ -82,7 +89,7 @@ Released: 10th June 2012
 
 ***
 
-### 1.0.0-alpha2
+### _1.0.0-alpha2_
 Released: 8th June 2012
 
 **Changes**
@@ -90,7 +97,7 @@ Released: 8th June 2012
 
 ***
 
-### 1.0.0-alpha
+### _1.0.0-alpha_
 Released: 7th June 2012
 
 Initial build for .net 3.5 (Client) and .net 4.0 (Client)
