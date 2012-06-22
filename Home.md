@@ -19,3 +19,5 @@ MicroLite uses the concept of a database session `ISession`, this is the main AP
 To find out more, follow the [Getting Started](https://github.com/TrevorPilley/MicroLite/wiki/Getting-Started) guide.
 
 MicroLite is also designed for extension. To find out more, check out the [Extensions](https://github.com/TrevorPilley/MicroLite/wiki/Extensions) guide.
+
+_Please note: MicroLite currently only supports Microsoft SQL Server_
