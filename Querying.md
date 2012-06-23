@@ -1,4 +1,4 @@
-The best and most efficient way to query data from a SQL database is by writing an SQL query. Therefore, MicroLite ORM does not provide any custom query language, OO facade or Linq provider. These always have limitations and ultimately just end up producing SQL anyway. It is always more performant to simply write the SQL statement.
+The way to query data from a SQL database is by writing an SQL query. Therefore, MicroLite ORM does not provide any custom query language, OO facade or Linq provider. These always have limitations and ultimately just end up producing SQL anyway. It is always easier and more performant to simply write an SQL statement.
 
 Any queries that MicroLite generates are parameterised and it is recommended that all user created queries are parameterised. MicroLite will always generate parameters as `@p0`, `@p1`, `@p2` etc. It is recommended that you use the same syntax unless you are calling a stored procedure in which case you would need to specify the parameter names.
 
@@ -18,7 +18,7 @@ A query which executes a stored procedure. The syntax has been simplified, you j
 
     var query = new SqlQuery("EXEC CustomersByStatus @StatusId", CustomerStatus.Active);
 
-The recommended approach for queries is to create a class that contains them per type being queried. This allows you to maintain them easily and easily see what queries you already have to promote re-use and reduce duplication.
+The recommended approach for queries is to create a class that contains them per type being queried. This allows you to maintain them easily and easily see what queries you already have to promote re-use and reduce duplication. It also makes it easier to unit test code to ensure that the correct query is being used.
 
     public static class CustomerQueries
     {
