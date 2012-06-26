@@ -16,10 +16,12 @@ There are already a number of other _Micro ORM_ frameworks (Dapper, Massive, Pet
 ## _How does it work?_
 MicroLite uses the concept of a database session `ISession`, this is the main API that you will use. It exposes the CRUD (Create, Read, Update and Delete) operations. All queries are written as parametrised SQL. The configuration uses a fluent interface to walk you through the configuration process.
 
+_Please note: MicroLite currently only supports Microsoft SQL Server_
+
 To find out more, follow the [Getting Started](https://github.com/TrevorPilley/MicroLite/wiki/Getting-Started) guide.
 
 MicroLite is also designed for extension. To find out more, check out the [Extensions](https://github.com/TrevorPilley/MicroLite/wiki/Extensions) guide.
 
 [Release notes](https://github.com/TrevorPilley/MicroLite/wiki/Release-notes)
 
-_Please note: MicroLite currently only supports Microsoft SQL Server_
+MicroLite is powered by [NDepend](http://http://ndepend.com/)
