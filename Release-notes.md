@@ -1,3 +1,15 @@
+### _1.1.0-alpha_
+Released: 26th June 2012
+
+**Changes**
+* **Breaking** the attribute mapping has been changed, it's now strictly opt-in. Attributes must be applied to class, all properties and the identifier property.
+* Fixed issue #25 - Add a Timeout property to SqlQuery.
+* Fixed issue #32 - Paged - PagedResult properties include ResultsPerPage.
+
+This version also enables custom mapping conventions to be built and used by implementing the `IMappingConvention` interface and supplying to `Configure.Extensions`.
+
+***
+
 ### 1.0.0
 Released: 22nd June 2012
 
