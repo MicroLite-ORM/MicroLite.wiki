@@ -20,4 +20,6 @@ To find out more, follow the [Getting Started](https://github.com/TrevorPilley/M
 
 MicroLite is also designed for extension. To find out more, check out the [Extensions](https://github.com/TrevorPilley/MicroLite/wiki/Extensions) guide.
 
+[Release notes](https://github.com/TrevorPilley/MicroLite/wiki/Release-notes)
+
 _Please note: MicroLite currently only supports Microsoft SQL Server_
