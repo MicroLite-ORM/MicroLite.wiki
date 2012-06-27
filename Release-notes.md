@@ -1,3 +1,10 @@
+### 1.1.0
+Released: 27th June 2012
+
+No changes above 1.1.0-alpha.
+
+***
+
 ### _1.1.0-alpha_
 Released: 26th June 2012
 
