@@ -24,4 +24,4 @@ MicroLite is also designed for extension. To find out more, check out the [Exten
 
 [Release notes](https://github.com/TrevorPilley/MicroLite/wiki/Release-notes)
 
-MicroLite is powered by [NDepend](http://ndepend.com/)
+MicroLite is powered by [![Powered by NDepend](https://github.com/TrevorPilley/MicroLite/raw/master/tools/PoweredByNDependLogo.PNG)](http://ndepend.com/)
