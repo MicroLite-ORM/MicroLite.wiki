@@ -14,10 +14,17 @@ To specify the property which maps to the identifier column in the table and the
     [Identifier(IdentifierStrategy.Identity)]
     public int Id { get; set; }
 
-To specify the column name, add the `MicroLite.Mapping.ColumnAttribute` to the property.
+To specify the column name, add the `MicroLite.Mapping.ColumnAttribute` to the property (this must also be applied to the Identifier property).
 
     [Column("StatusId")]
     public CustomerStatus Status { get; set; }
+
+As of MicroLite 1.2, it is possible to control whether a column value can be inserted or updated.
+
+    [Column("Created", allowInsert: true, allowUpdate: false)]
+    public DateTime Created { get; set; }
+
+If allowInsert is set to false, the column will be ignored when building the insert sql statement. Equally, if allowUpdate is set to false, the column will be ignored when building the update sql statement.
 
 ## Identifier Strategies
 
@@ -48,6 +55,8 @@ Then, in your application entry point you need to configure MicroLite to use the
             .Fluently()
             .ForConnection("NorthwindDB") // The name provided here should match the name in the app.config
             .CreateSessionFactory();
+
+        ...
     }
 
 Next - [Session Factory](Session Factory)
