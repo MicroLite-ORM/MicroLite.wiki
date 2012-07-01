@@ -1,3 +1,16 @@
+### 1.2.0
+Released 1st July 2012
+
+**Changes**
+* #13 - Only load IListeners for Identifier Strategies when we actually use them (implemented this in a different way, see [Extensions](Extensions) for further details of how to specify which are used).
+* #26 - Add support for 'Insert' only properties
+* #28 - Add support for 3rd party extensions
+* #31 - Add support for 'Update' only properties
+* Fixed issue #35 - Existing Session Factory should be returned if already created
+* #38 - Reduce number of times ObjectInfo.For is called
+
+***
+
 ### 1.1.0
 Released: 27th June 2012
 
