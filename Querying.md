@@ -14,6 +14,8 @@ A parameterised query.
 
     var query = new SqlQuery("SELECT [CustomerId], [Name], [DoB], [StatusId] FROM [Customers] WHERE [Dob] > @p0", new DateTime(1980, 1, 1));
 
+_Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values)._
+
 A query which executes a stored procedure. The syntax has been simplified, you just add the parameter names and the values in the order specified in the query text.
 
     var query = new SqlQuery("EXEC CustomersByStatus @StatusId", CustomerStatus.Active);
