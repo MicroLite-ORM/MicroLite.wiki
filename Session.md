@@ -36,6 +36,8 @@ _Note - Objects will be populated based upon the values in the select list which
         var customers = session.Fetch<Customer>(query); // customers will be an IList<Customer>
     }
 
+For further information see [Querying](Querying).
+
 ## Insert
 
 Insert is used to insert a record into the database table that a class is mapped to, pushing the property values into the correct columns. If you have used the `Identity` strategy, the identifier value on the object will be updated. If you are using `Assigned`, you should specify the identifier before inserting.
