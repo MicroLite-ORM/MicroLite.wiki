@@ -2,7 +2,7 @@ In order to use the MicroLite ORM framework, you first need to install it via Nu
 
 ## Configuring table & column mappings for a class
 
-The mapping of a class to a table and the class properties to the corresponding columns is done using attributes. 
+The mapping of a class to a table and the class properties to the corresponding columns is 'opt-in' by applying attributes. _Note: it is acceptable to have unmapped properties, if no `ColumnAttribute` is applied, MicroLite will ignore it when generating Insert, Update or Select statements._
 
 To specify the table name and namespace, add the `MicroLite.Mapping.TableAttribute` to the class. The reason to include the schema and the table name is to allow for the full qualification of the table (e.g. to differentiate between Sales.Customer and Marketing.Customer).
 
