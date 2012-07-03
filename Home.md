@@ -3,8 +3,7 @@ Welcome to the MicroLite wiki!
 ## _Ok, what is it?_
 MicroLite is a small lightweight ORM framework which falls into the _Micro ORM_ category.
 
-## _Do we really need another?_
-There are already a number of other _Micro ORM_ frameworks (Dapper, Massive, PetaPoco etc) however when looking at using them I couldn't find one that actually worked how I wanted. The principles behind MicroLite are that:
+The principles behind MicroLite are that:
 
 * It should be simple to configure.
 * Code using it should be easily testable in isolated unit tests.
