@@ -1,3 +1,26 @@
+### 1.2.1
+Released 14th July 2012
+
+**Changes**
+* #36 - Update logging messages
+* #37 - Refactor Configure class
+* #40 - Review xml comments
+* #46 - Two properties mapped to same Column
+* #47 - Session.BeginTransaction should throw ObjectDisposedException
+* #48 - This SqlTransaction has completed; it is no longer usable. thrown by Transaction.Dispose
+* #49 - Transaction should throw ObjectDisposedException in Commit and Rollback if already disposed
+* #50 - ITransaction should include an Active, Committed and RolledBack property
+* #51 - BeginTransaction should re-use same transaction if Active
+* #53 - Query with parameter of wrong type
+* #54 - If an exception is thrown by IDbReader.Read() it should be wrapped and thrown inside a MicroLiteException
+* #55 - Transaction should not try and rollback if faulted
+* #56 - Calling Commit more than once should throw an InvalidOperationException
+* #57 - Calling RollBack more than once should throw an InvalidOperationException
+* #58 - Calling RollBack if Committed successfully should throw an InvalidOperationException
+* #59 - IDbReader is not closed on error
+
+***
+
 ### 1.2.0
 Released 1st July 2012
 
