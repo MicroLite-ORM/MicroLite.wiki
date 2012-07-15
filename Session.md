@@ -4,7 +4,7 @@ The `ISession` is the entry point to the database for user code. It exposes the 
 
 To delete an object you have already loaded as an object instance, you can pass the object to the delete method. Delete returns a boolean value indicating whether the record was deleted successfully or not. If you choose to do so, you can act upon this to inform the user whether the delete was successful.
 
-    var deleted;
+    bool deleted;
 
     using (var session = sessionFactory.OpenSession())
     {
@@ -73,10 +73,11 @@ _Note - As with Fetch, the objects returned will be populated based upon the val
         var page1 = session.Paged<Customer>(query, page: 1, resultsPerPage: 25);
     }
 
-The result object is a `PagedResult<T>` which has 2 properties.
+The result object is a `PagedResult<T>` which has 3 properties.
 
-* Page - This is the page number requested
+* Page - This is the page number requested.
 * Results - This is an IList<T> of objects.
+* ResultsPerPage - This is the number of results requested per page.
 
 ## Single
 
@@ -85,6 +86,11 @@ Single will result in a select statement being generated, it will include all ma
     using (var session = sessionFactory.OpenSession())
     {
         var customer = session.Single<Customer>(12353);
+
+        if (customer == null)
+        {
+            // No customer found with id 12353.
+        }
     }
 
 ## Update
@@ -95,7 +101,7 @@ Update is used to update the values in the database table that a class is mapped
     {
         using (var transaction = session.BeginTransaction())
         {
-            var customer = session.Single<Customer>(12353);
+            var customer = session.Single<Customer>(12354);
             customer.Status = CustomerStatus.Inactive;
 
             session.Update(customer);
