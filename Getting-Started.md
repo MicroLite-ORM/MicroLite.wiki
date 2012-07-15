@@ -1,4 +1,4 @@
-In order to use the MicroLite ORM framework, you first need to install it via NuGet `Install-Package MicroLite` then follow this guide. Alternatively, you can download the release binaries from [Downloads](https://github.com/TrevorPilley/MicroLite/downloads)
+In order to use the MicroLite ORM framework, you first need to install it via NuGet `Install-Package MicroLite` then follow this guide. Alternatively, you can download the release binaries from [Downloads](https://github.com/TrevorPilley/MicroLite/downloads).
 
 ## Configuring table & column mappings for a class
 
