@@ -81,9 +81,9 @@ There are a few things to note and understand about the SqlBuilder.
 * Each time we add to the where clause, we start at zero again.
 * We can refer to the same argument value multiple times
 
-    var customerName = !string.IsNullOrEmpty(customerNameTextBox.Text) ? customerNameTextBox.Text : null;
+    `var customerName = !string.IsNullOrEmpty(customerNameTextBox.Text) ? customerNameTextBox.Text : null;`
 
-    .Where("Name LIKE @p0 OR @p0 IS NULL", customerName)
+    `.Where("Name LIKE @p0 OR @p0 IS NULL", customerName)`
 
 * `.AndWhere()` will AND the criteria, there is also an `.OrWhere()` which will OR the criteria however it is important to understand that these are all appended.
 
