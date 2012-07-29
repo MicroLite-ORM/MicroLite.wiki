@@ -1,3 +1,12 @@
+### 1.2.2
+Released 29th July 2012
+
+**Changes**
+* #68 - Add an overload for ISession.Single which accepts an SqlQuery.
+* #69 - Add read only IsolationLevel property to ITransaction.
+
+***
+
 ### 1.2.1
 Released 14th July 2012
 
