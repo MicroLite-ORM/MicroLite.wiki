@@ -24,12 +24,11 @@ The recommended approach for queries is to create a class that contains them per
 
     public static class CustomerQueries
     {
-        // Use a field to store the selection criteria and table as they will usually be the same for each query of a specific type.
-        private const string selectFrom = "SELECT [CustomerId], [Name], [DoB], [StatusId] FROM [Customers] ";
-
         public static SqlQuery FindByStatus(CustomerStatus customerStatus)
         {
-            return new SqlQuery(selectFrom + "WHERE [StatusID] = @p0", customerStatus);
+            return SqlBuilder.SelectFrom(typeof(Customer))
+                .Where("[StatusID] = @p0", customerStatus)
+                .ToSqlQuery();
         }
 
         ...
