@@ -1,3 +1,31 @@
+### 2.0.0
+Released 18th September 2012
+
+**Changes**
+* #4 - Add support for a projection
+* #61 - Add the ability to include an associated object as a single batch query.
+* #63 - Add a TotalResults property to PagedResult<T>.
+* #64 - Create a chm help file.
+* #65 - Add the ability to include many associated objects as a single batch query.
+* #74 - Review and update exception messages to be as helpful as possible.
+* #75 - Refactor ISqlBuilder to allow other databases to be supported.
+* #76 - Add a helper method for 'Select Count' to SqlBuilder.
+* #77 - **Breaking** Update SqlBuilder Api.
+* #79 - Add a helper method for 'Select Sum' to SqlBuilder.
+* #80 - Add a helper method for 'Select Min' to SqlBuilder.
+* #81 - Add a helper method for 'Select Max' to SqlBuilder.
+* #82 - Add a helper method for 'Select Avgerage' to SqlBuilder.
+* #84 - Add GroupBy to SqlBuilder.
+* #85 - Add ability to alias Sum, Count, Min, Max and Average results.
+* #86 - Add examples to the XML comments so they are added to the compiled help.
+* #87 - Add the ability to include a scalar result as a single batch query.
+* #88 - **Breaking** In SqlBuilder, change OrderByAscending and OrderByDescending to accept multiple column names.
+* #89 - Add the ability to capture the session id in a logging context.
+* #90 - Re-Writing parameters should not happen if the query is a stored procedure..
+* #91 - Add a MoreResultsAvailable property to PagedResults.
+
+***
+
 ### 1.2.2
 Released 29th July 2012
 
