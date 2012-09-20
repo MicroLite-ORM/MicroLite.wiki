@@ -24,6 +24,8 @@ Released 18th September 2012
 * #90 - Re-Writing parameters should not happen if the query is a stored procedure..
 * #91 - Add a MoreResultsAvailable property to PagedResults.
 
+Also, see the blog post for additional information [MicroLite 2.0 Enhancements](http://microliteorm.wordpress.com/2012/09/19/microlite-2-0-enhancements/)
+
 ***
 
 ### 1.2.2
