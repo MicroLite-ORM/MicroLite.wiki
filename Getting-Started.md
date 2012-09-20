@@ -1,5 +1,7 @@
 In order to use the MicroLite ORM framework, you first need to install it via NuGet `Install-Package MicroLite` then follow this guide. _Alternatively, you can download the release binaries from [Downloads](https://github.com/TrevorPilley/MicroLite/downloads)_.
 
+As of MicroLite 2.0, there is now a compiled html help file for the MicroLite API which also contains some examples which can downloaded from the [Downloads](https://github.com/TrevorPilley/MicroLite/downloads) page.
+
 ## Configuring table & column mappings for a class
 
 A class is mapped to a table and the class properties to the corresponding columns. The mapping is _opt-in_ and achieved by applying attributes to the class and properties. _Note: it is acceptable to have unmapped properties, if no `ColumnAttribute` is applied to a property, MicroLite will ignore it when generating Insert, Update or Select statements (a warning will be written to the log to assist debugging if a column attribute is not applied to a property)._
