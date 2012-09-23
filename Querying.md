@@ -66,11 +66,11 @@ A slightly more complex example:
         .OrderByAscending("DoB")
         .ToSqlQuery();
 
-There is also a convenience method to pre specify all columns and the table name, it shortcuts the Select() and From() methods so you can add where and order by statements after.
+If you specify * as the select list and specify a type, that instructs MicroLite to create a query to select all mapped columns:
 
-    var query = SqlBuilder.SelectFrom(typeof(Customer)).ToSqlQuery();
+    var query = SqlBuilder.Select("*").From(typeof(Customer)).ToSqlQuery();
 
-    var query = SqlBuilder.SelectFrom(typeof(Customer)).Where("DoB > @p0", new DateTime(1980, 1, 1)).ToSqlQuery();
+    var query = SqlBuilder.Select("*").From(typeof(Customer)).Where("DoB > @p0", new DateTime(1980, 1, 1)).ToSqlQuery();
 
 There are a few things to note and understand about the SqlBuilder.
 
