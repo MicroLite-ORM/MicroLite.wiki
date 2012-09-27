@@ -1,3 +1,18 @@
+### 2.0.1
+Released 27th September 2012
+
+**Changes**
+* #93 - SqlBuilder produces invalid Sql if OrderBy is called multiple times.
+* #94 - Session.ExecuteAllQueries should not combine queries if only one query.
+* #95 - Make SqlUtil.ReNumberParameters more efficient.
+* #96 - Check argument count before command text in SqlQuery.Equals.
+* #98 - Look at removing locking in ObjectInfo.For.
+* #100 - Consolidate all database specific logic.
+* #102 - SqlQuery.GetCommandType should return Text for batch queries.
+* #103 - SqlQuery.GetCommandText should return full command Text for batch queries.
+* #105 - Object methods visible in API.
+* #106 - IHideObjectMembers should only be implemented in interfaces.
+
 ### 2.0.0
 Released 18th September 2012
 
