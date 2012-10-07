@@ -1,3 +1,11 @@
+### 2.0.2
+Released 7th October 2012
+
+**Changes**
+* #114 - Expand the scope of the lock in ObjectInfo.For
+
+***
+
 ### 2.0.1
 Released 27th September 2012
 
@@ -12,6 +20,8 @@ Released 27th September 2012
 * #103 - SqlQuery.GetCommandText should return full command Text for batch queries.
 * #105 - Object methods visible in API.
 * #106 - IHideObjectMembers should only be implemented in interfaces.
+
+***
 
 ### 2.0.0
 Released 18th September 2012
