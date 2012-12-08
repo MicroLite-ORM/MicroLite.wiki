@@ -211,7 +211,8 @@ The recommended approach for queries is to create a class that contains them per
     {
         public static SqlQuery FindByStatus(CustomerStatus customerStatus)
         {
-            return SqlBuilder.SelectFrom(typeof(Customer))
+            return SqlBuilder.Select("*")
+                .From(typeof(Customer))
                 .Where("[StatusID] = @p0", customerStatus)
                 .ToSqlQuery();
         }
