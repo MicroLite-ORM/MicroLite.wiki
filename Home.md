@@ -14,7 +14,7 @@ The core principles behind MicroLite are that:
 ## _How does it work?_
 MicroLite uses the concept of a database session `ISession`, this is the main API that you will use. It exposes the CRUD (Create, Read, Update and Delete) operations. Since you are querying an SQL database, all queries are written as parametrised SQL so you don't have to learn any custom query language or API. The configuration and SQL builder classes use fluent interfaces to make them easy to use.
 
-_Please note: MicroLite currently only supports Microsoft SQL Server and SQLite_
+_Please note: MicroLite currently supports Microsoft SQL Server, SQLite, MySQL and PostgreSQL_
 
 To find out more, follow the [Getting Started](https://github.com/TrevorPilley/MicroLite/wiki/Getting-Started) guide and check the [Blog](http://microliteorm.wordpress.com) for more in-depth details, release notes and much more.
 
