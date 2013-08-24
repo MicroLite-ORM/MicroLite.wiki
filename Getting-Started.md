@@ -6,7 +6,7 @@ A class is mapped to a single table and the class properties to columns within t
 
 There are 2 options for mapping, the attribute based approach listed below which offers more flexibility and configuration. Alternatively, you can use the [Convention Based Mapping](http://microliteorm.wordpress.com/2013/01/08/convention-based-mapping/) which was introduced in MicroLite 3.0.
 
-**As of MicroLite 4.0, the [Convention Based Mapping](http://microliteorm.wordpress.com/2013/01/08/convention-based-mapping/ is the default mapping convention **
+**As of MicroLite 4.0, the Convention Based Mapping is the default mapping convention **
 
 ### Attribute Mapping
 
