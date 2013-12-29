@@ -1,16 +1,21 @@
-In order to use the MicroLite ORM framework, you need to download and install it via NuGet `Install-Package MicroLite`.
+In order to use the MicroLite ORM framework, you need to reference it in your solution. The easiest way to do this is download and install it via NuGet `Install-Package MicroLite`.
 
 ## Configuring table & column mappings for a class
 
-A class is mapped to a single table and the class properties to columns within the table.
+The idea behind Object Relational Mappers is to map a class and it's properties to the columns in a table.
 
-There are 2 options for mapping, the attribute based approach listed below which offers more flexibility and configuration. Alternatively, you can use the [Convention Based Mapping](http://microliteorm.wordpress.com/2013/01/08/convention-based-mapping/) which was introduced in MicroLite 3.0.
+MicroLite offers 2 options for mapping classes:
 
-**As of MicroLite 4.0, the Convention Based Mapping is the default mapping convention**
+* Convention Based Mapping (added in MicroLite 3.0 and promoted to the default mapping option in MicroLite 4.0)
+* Attribute Based Mapping
+
+### Convention Based Mapping
+
+The [Convention Based Mapping](http://microliteorm.wordpress.com/2013/01/08/convention-based-mapping/) blog post details the use of convention based mapping. The conventions were enhanced in MicroLite 4.0 [Convention Based Mapping Enhancements](http://microliteorm.wordpress.com/2013/08/26/microlite-4-0-convention-based-mapping-enhancements/) to offer more control over the conventions you wish to use.
 
 ### Attribute Mapping
 
-The mapping is _opt-in_ and achieved by applying attributes to the class and properties. _Note: it is acceptable to have unmapped properties, if no `ColumnAttribute` is applied to a property, MicroLite will ignore it when generating Insert, Update or Select statements._
+Attribute based mapping is _opt-in_ and achieved by applying attributes to the class and properties. _Note: it is acceptable to have unmapped properties, if no `ColumnAttribute` is applied to a property, MicroLite will ignore it when generating Insert, Update or Select statements._
 
 To specify the table name, add the `MicroLite.Mapping.TableAttribute` to the class.
 
@@ -56,20 +61,19 @@ Then, in your application entry point you need to configure MicroLite to use the
     {
         var sessionFactory = Configure
             .Fluently()
-            .ForConnection("NorthwindDB", "MicroLite.Dialect.MsSqlDialect") // The name provided here should match the name in the app.config and see the section below for the supported dialects.
+            .ForMsSqlConnection("NorthwindDB")
             .CreateSessionFactory();
 
         ...
     }
 
-The supported dialects are:
+    // An extension method exists for each supported dialect
+    .ForMsSqlConnection("Connection")
+    .ForMySqlConnection("Connection")
+    .ForPostgreSqlConnection("Connection")
+    .ForSQLiteConnection("Connection")
 
-* MicroLite.Dialect.MsSqlDialect
-* MicroLite.Dialect.SQLiteDialect - See the [Using SQLite](http://microliteorm.wordpress.com/2012/11/20/using-sqlite/) blog post.
-* MicroLite.Dialect.MsSqlDialect - See the [Using MySql](http://microliteorm.wordpress.com/2013/01/09/using-mysql/) blog post.
-* MicroLite.Dialect.PostgreSqlDialect - See the [Using PostgreSql](http://microliteorm.wordpress.com/2013/01/10/using-postgresql/) blog post.
-
-The session factory which is created at the end of the configuration is a thread safe object which can exist as a singleton for the duration of your application lifecycle. It can be registered in your IOC container as a singleton or simply stored as a static property if you do not use an IOC container. It is used to open individual sessions to the target database.
+The session factory which is created at the end of the configuration is a thread safe object which can exist as a singleton for the duration of your application lifecycle and is used to open individual sessions to the target database. It can be registered in your IOC container as a singleton or simply stored as a static property if you do not use an IOC container.
 
 ## Using the ISession
 
@@ -113,7 +117,7 @@ _Note - Objects will be populated based upon the values in the select list which
 
 ### Insert
 
-Insert is used to insert a record into the database table that a class is mapped to, pushing the property values into the correct columns. If you have used the `Identity` strategy, the identifier value on the object will be updated. If you are using `Assigned`, you should specify the identifier before inserting.
+Insert is used to insert a record into the database table that a class is mapped to, pushing the property values into the correct columns. If you have used the `DbGenerated` strategy, the identifier value on the object will be updated. If you are using `Assigned`, you should specify the identifier before inserting.
 
     var customer = new Customer
     {
@@ -148,7 +152,7 @@ _Note - As with Fetch, the objects returned will be populated based upon the val
 
 The result object is a `PagedResult<T>` which provides the following properties.
 
-* HasResults - A valude indicating whether there are any results (shortcuts `paged.Results.Count > 0`).
+* HasResults - A value indicating whether there are any results (shortcuts `paged.Results.Count > 0`).
 * MoreResultsAvailable - A value indicating whether further pages of results can be retrieved.
 * Page - This is the page number requested.
 * Results - This is an IList<T> of objects.
