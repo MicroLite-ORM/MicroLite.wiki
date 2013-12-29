@@ -17,6 +17,10 @@ The [Convention Based Mapping](http://microliteorm.wordpress.com/2013/01/08/conv
 
 Attribute based mapping is _opt-in_ and achieved by applying attributes to the class and properties. _Note: it is acceptable to have unmapped properties, if no `ColumnAttribute` is applied to a property, MicroLite will ignore it when generating Insert, Update or Select statements._
 
+To tell MicroLite to use the Attribute Mapping instead of Convention Mapping:
+
+    Configure.Extensions().WithAttributeBasedMapping();
+
 To specify the table name, add the `MicroLite.Mapping.TableAttribute` to the class.
 
     [Table("Customers")] // If the database supports them, you an also specify a schema name.
