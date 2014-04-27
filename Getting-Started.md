@@ -1,4 +1,4 @@
-In order to use the MicroLite ORM framework, you need to reference it in your solution. The easiest way to do this is install it via NuGet:
+In order to use the MicroLite ORM framework, you need to reference it in your solution. The easiest way to do this is install it via NuGet (if you are unfamiliar with NuGet, it's a package manager for Visual Studio - visit [nuget.org](http://www.nuget.org/) for more information).
 
     Install-Package MicroLite
 
@@ -16,7 +16,7 @@ For Databases other than MS SQL Server, see the [SQL Databases](http://microlite
 
 ## Creating the Session Factory
 
-In your application entry point you need to configure MicroLite to use the named connection you added to the connection strings section of your app.config/web.config:
+You then need to configure MicroLite to use the named connection you added to the connection strings section of your app.config/web.config. This should be done in your application entry point (program.cs, global.asax etc):
 
     using MicroLite;
     using MicroLite.Configuration;
@@ -40,7 +40,7 @@ MicroLite supports the 2 ways to define the mapping from a class and its propert
 * Convention Based Mapping (the default mapping option)
 * Attribute Based Mapping
 
-The Convention Based Mapping offers an easy and quick way to define the mapping relationship between a class and a table and is the recommended approach. The default conventions are as follows:
+The Convention Based Mapping offers a quick and easy way to define the mapping relationship between a class and a table and is the recommended approach. The default conventions are as follows:
 
 * The property mapped as the identifier must be called either `Id` or `{ClassName}Id`
 * The table name is the plural of the class name
@@ -63,7 +63,7 @@ Consider the following simple table:
 
 When following the default conventions, the class would be defined as follows:
 
-    public class Customer // Singluar of Customers
+    public class Customer // Singular of Customers
     {
         public int Id { get; set; } // or public int CustomerId { get; set; }
         public string Forename { get; set; }
@@ -94,7 +94,9 @@ MicroLite supports 2 strategies for specifying identifier values. Only one strat
 
 Once the connection has been setup and the classes mapped, it's time to start reading and writing data.
 
-The `ISession` is the entry point to the database for user code. It exposes the methods to perform basic CRUD operations for objects. To ensure that all resources and connections are properly cleaned up, ensure that each `ISession` is disposed correctly.
+The `ISession` is the entry point to the database for user code. It exposes the methods to perform basic CRUD operations for objects.
+
+To ensure that all resources and connections are properly cleaned up, ensure that each `ISession` is disposed correctly. Either in a `using` block or by configuring your IOC container to dispose of it after use.
 
 An `ISession` or `IReadOnlySession` is opened via the `ISessionFactory`:
 
@@ -106,7 +108,18 @@ An `ISession` or `IReadOnlySession` is opened via the `ISessionFactory`:
 
 #### Fetch
 
-Fetch returns the results of the query in an `IList<T>`. Since this could result in a large number of objects being returned, it is suggested that `Fetch` is used to retrieve associated data (e.g. the invoices for a customer, or comments for a blog post) rather than searching.
+Fetch returns the results of the query in an `IList<T>`.
+
+Since this could result in a large number of objects being returned, it is suggested that `Fetch` is used to retrieve associated data rather than searching.
+
+The following are examples of cases where using `Fetch` is appropriate:
+
+* Reading a static selection of lookup data (a list of countries, or product categories).
+* Reading a collection of associated data where you are fetching based upon a foreign key such as `SELECT * FROM Invoice WHERE CustomerId = @p0`
+
+An example of where using `Paged` is more appropriate:
+
+* Finding all customers based upon their postal (zip) code.
 
 _Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values)._
 
@@ -175,6 +188,50 @@ Single will result in a select statement being generated, it will include all ma
         // No customer found with id 12353.
     }
 
+#### Include
+
+Each call to `Fetch`, `Paged` or `Single` will result in a round trip to the database which means that if you make 2 or more queries in a single piece of code, you can make multiple round trips which introduce more network latency into the time taken to run that piece of code.
+
+For example, if we want to list a customer and all their invoices, we would usually write something like this:
+
+    Customer customer;
+    IList<Invoice> invoices;
+
+    using (var session = sessionFactory.OpenSession())
+    {
+        using (var transaction = session.BeginTransaction())
+        {
+            customer = session.Single<Customer>(12353);
+            invoices = session.Fetch<Invoice>(new SqlQuery("SELECT * FROM Invoice WHERE CustomerId = @p0", 12353));
+
+            transaction.Commit();
+        }
+    }
+
+Using the `Include` API allows MicroLite to batch the queries over a single connection to the database. The previous example could be re-written as follows:
+
+    Customer customer;
+    IList<Invoice> invoices;
+
+    using (var session = sessionFactory.OpenSession())
+    {
+        using (var transaction = session.BeginTransaction())
+        {
+            // specify all Include calls first, an IIncludeMany<T> will be returned which can then be inspected
+            // after a call to .Single, .Fetch or .Paged
+            var includeInvoices = session.Include.Many<Invoice>(new SqlQuery("SELECT * FROM Invoice WHERE CustomerId = @p0", 12353));
+
+            // Load the customer, this will trigger all the include queries to be executed.
+            customer = session.Single<Customer>(12353);
+
+            // Then access the values from the IIncludeMany<T>
+            invoices = includeInvoices.Values;
+
+            transaction.Commit();
+        }
+    }
+
+View the [Includes](http://microliteorm.wordpress.com/2012/09/20/microlite-2-0-includes/) blog post where the feature was introduced for further information.
 
 ### Write Operations (Only available via an `ISession`)
 
@@ -270,16 +327,49 @@ Update is used to update the values in the database table that a class is mapped
         // Inform the user.
     }
 
-## Queries
+## Transactions
 
-The way to query data from a SQL database is by writing an SQL query. Therefore, MicroLite ORM does not provide any custom query language, OO facade or Linq provider. These always have limitations and ultimately just end up producing SQL anyway. It is always easier and more performant to simply write an SQL statement. Instead MicroLite ORM provides a powerful fluent API for building SQL queries which is the `SqlBuilder`.
+Transactions are supported within MicroLite using the syntax you will have seen in the examples above:
+
+    using (var transaction = session.BeginTransaction())
+    {
+        ...
+
+        transaction.Commit();
+    }
+
+You may wonder why the read queries are also performed in a transaction. The reason is that if you don't explicitly specify a transaction yourself, the database is going to implicitly create one itself. This adds overhead to the database and also means that if you have multiple reads which are not scoped inside the same transaction, you could get inconsistent results.
+
+### Rollback
+
+You may notice that in all of the examples, we haven't wrapped the call to `.Commit()` in a `try/catch` block with a `transaction.Rollback();` in the `catch` block. This is because MicroLite will automatically rollback the transaction when it is disposed if there is an exception when committing.
+
+Do you need to manually call rollback? Maybe, if you have done some work in a transaction but decide whether to commit or rollback on another condition, you could write something like this:
+
+    using (var transaction = session.BeginTransaction())
+    {
+        ...
+
+        if (some condition is still true)
+        {
+            transaction.Commit();
+        }
+        else
+        {
+            transaction.Rollback();
+        }
+    }
+
+## Querying
+
+The way to query data from a SQL database is by writing an SQL query. Therefore, MicroLite ORM does not provide any custom query language, OO facade or Linq provider. These always have limitations and ultimately just end up producing SQL anyway. It is always easier and more performant to simply write an SQL statement. 
 
 Any queries that MicroLite generates are parameterised and it is recommended that all user created queries are also parameterised. MicroLite will always generate parameters using the parameter identifier for the dialect specified such as `@p0`, `@p1`, `@p2` for MsSQL, MySQL and SQLite and `:p0`, `:p1` for PostgreSQL.
 It is recommended that you use the same syntax unless you are calling a stored procedure in which case you would need to specify the parameter names.
 
-The MicroLite `SqlQuery` object encapsulates the command text and any parameter values required for the query.
+### SqlQuery
 
-_NOTE: In all queries (including those shown using `SqlBuilder`, the SQL statement (select list, where clause & order by) should always refer to the column names in the table, not the property names if they do not match._
+The MicroLite `SqlQuery` object encapsulates the command text and any parameter values required for the query.
 
 A basic query with no parameters.
 
@@ -303,18 +393,29 @@ The recommended approach for queries is to create a class that contains them per
     {
         public static SqlQuery FindByStatus(CustomerStatus customerStatus)
         {
-            return SqlBuilder.Select("*")
-                .From(typeof(Customer))
-                .Where("CustomerStatusId").IsEqualTo(customerStatus)
-                .ToSqlQuery();
+            return new SqlQuery("EXEC CustomersByStatus @StatusId", customerStatus);
         }
 
+        public static SqlQuery BornAfter(DateTime minDateOfBirth)
+        {
+            return new SqlQuery(
+                "SELECT [Id], [Forename], [Surname], [DateOfBirth], [CustomerStatusId] FROM [Customers] WHERE [DateOfBirth] > @p0",
+                minDateOfBirth);
+        }
         ...
     }
 
 To use it, you can then call
 
     var query = CustomerQueries.FindByStatus(CustomerStatus.Current);
+
+or
+
+    var query = CustomerQueries.BornAfter(new DateTime(1980, 1, 1));
+
+_NOTE: In all queries (including those shown using `SqlBuilder`, the SQL statement (select list, where clause & order by) should always refer to the column names in the table, not the property names if they do not match._
+
+### SqlBuilder
 
 There are times when you need to add additional constraints to a query (e.g. when performing a search on varying input combinations). To make this easier, MicroLite includes a `SqlBuilder` class which can be used to easily build up a query conditionally.
 
