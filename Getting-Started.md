@@ -35,7 +35,7 @@ The `ISessionFactory` should be created once at start-up and either registered i
 
 ## Mapping Classes to Tables
 
-MicroLite supports the 2 ways to define the mapping from a class and its properties to the columns in a table:
+MicroLite currently supports 2 options to define the mapping from a class and its properties to the columns in a table:
 
 * Convention Based Mapping (the default mapping option)
 * Attribute Based Mapping
@@ -44,7 +44,7 @@ The Convention Based Mapping offers a quick and easy way to define the mapping r
 
 * The property mapped as the identifier must be called either `Id` or `{ClassName}Id`
 * The table name is the plural of the class name
-* The column name matches the property name unless the property type is an enum in which case the column name should be `{EnumTypeName}Id`
+* The column name and property name are the same, unless the property type is an enum in which case the column name should be `{EnumTypeName}Id`
 * The column value can be inserted
 * The column value can be updated
 * The property is mapped if it has a public `get` and `set`
@@ -121,7 +121,7 @@ An example of where using `Paged` is more appropriate:
 
 * Finding all customers based upon their postal (zip) code.
 
-_Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values)._
+_Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values). The easiest way to mitigate this is to use the `SqlBuilder.Select("*").From(typeof(Customer))...ToSqlQuery()` see the [SqlBuilder](#sqlbuilder) section for further details_
 
     IList<Customer> customers;
 
@@ -364,7 +364,7 @@ Do you need to manually call rollback? Maybe, if you have done some work in a tr
 
 The way to query data from a SQL database is by writing an SQL query. Therefore, MicroLite ORM does not provide any custom query language, OO facade or Linq provider. These always have limitations and ultimately just end up producing SQL anyway. It is always easier and more performant to simply write an SQL statement. 
 
-Any queries that MicroLite generates are parameterised and it is recommended that all user created queries are also parameterised. MicroLite will always generate parameters using the parameter identifier for the dialect specified such as `@p0`, `@p1`, `@p2` for MsSQL, MySQL and SQLite and `:p0`, `:p1` for PostgreSQL.
+Any queries that MicroLite generates are parameterised and it is recommended that all user created queries are also parameterised. MicroLite will always generate parameters using the parameter identifier for the dialect specified such as `@p0`, `@p1` ... `@p10` for MsSQL, MySQL and SQLite and `:p0`, `:p1` ... `:p10` for PostgreSQL.
 It is recommended that you use the same syntax unless you are calling a stored procedure in which case you would need to specify the parameter names.
 
 ### SqlQuery
@@ -381,7 +381,7 @@ A parameterised query.
         "SELECT [Id], [Forename], [Surname], [DateOfBirth], [CustomerStatusId] FROM [Customers] WHERE [DateOfBirth] > @p0",
         new DateTime(1980, 1, 1));
 
-_Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values)._
+_Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values). The easiest way to mitigate this is to use the `SqlBuilder.Select("*").From(typeof(Customer))...ToSqlQuery()` see the [SqlBuilder](#sqlbuilder) section for further details_
 
 A query which executes a stored procedure. The syntax has been simplified, you just add the parameter names and the values in the order specified in the query text.
 
@@ -445,7 +445,7 @@ A slightly more complex example:
         .OrderByAscending("DateOfBirth")
         .ToSqlQuery();
 
-If you specify * as the select list and specify a type, that instructs MicroLite to create a query to select all mapped columns:
+If you specify `"*"` as the select list and specify a type, that instructs MicroLite to create a query to select all mapped columns:
 
     var query = SqlBuilder.Select("*").From(typeof(Customer)).ToSqlQuery();
 
