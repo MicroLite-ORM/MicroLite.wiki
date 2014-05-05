@@ -1,1 +1,0 @@
-The release notes have moved to the [MicroLite Blog](http://microliteorm.wordpress.com/release-notes/)
