@@ -188,6 +188,14 @@ Single will result in a select statement being generated, it will include all ma
         // No customer found with id 12353.
     }
 
+There is also an overload for `.Single` which allows you to specify an `SqlQuery` - be sure that the query will return 1 or 0 results if you use this otherwise you will get an exception thrown at runtime if there are multiple results:
+
+    var query = new SqlQuery(
+        "SELECT * FROM Customers WHERE Surname = @p0 AND CustomerStatusId = @p1",
+        "Flintstone", CustomerStatus.Current);
+
+    customer = session.Single<Customer>(query);
+
 #### Include
 
 Each call to `Fetch`, `Paged` or `Single` will result in a round trip to the database which means that if you make 2 or more queries in a single piece of code, you can make multiple round trips which introduce more network latency into the time taken to run that piece of code.
