@@ -8,11 +8,13 @@ In order to use the MicroLite ORM framework, you need to reference it in your so
 
 Once MicroLite has been installed, you need to add the connection string for the database you want to connect to into your app.config/web.config. It should look similar to this (note that the provider name is required):
 
-    <connectionStrings>
-        <add name="NorthwindDB"
-             connectionString="Data Source=localhost;Initial Catalog=Northwind;Persist Security Info=False;Integrated Security=SSPI;"
-             providerName="System.Data.SqlClient" />
-    </connectionStrings>
+```xml
+<connectionStrings>
+    <add name="NorthwindDB"
+         connectionString="Data Source=localhost;Initial Catalog=Northwind;Persist Security Info=False;Integrated Security=SSPI;"
+         providerName="System.Data.SqlClient" />
+</connectionStrings>
+```
 
 For Databases other than MS SQL Server, see the [SQL Databases](http://microliteorm.wordpress.com/sql-databases/) page on the blog.
 
