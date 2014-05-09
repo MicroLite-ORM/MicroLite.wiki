@@ -4,8 +4,6 @@ In order to use the MicroLite ORM framework, you need to reference it in your so
 
     Install-Package MicroLite
 
-_MicroLite currently supports Microsoft SQL Server, SQLite, MySQL and PostgreSQL_
-
 ## Configuring the Connection
 
 Once MicroLite has been installed, you need to add the connection string for the database you want to connect to into your app.config/web.config. It should look similar to this (note that the provider name is required):
@@ -17,6 +15,8 @@ Once MicroLite has been installed, you need to add the connection string for the
     </connectionStrings>
 
 For Databases other than MS SQL Server, see the [SQL Databases](http://microliteorm.wordpress.com/sql-databases/) page on the blog.
+
+_MicroLite currently supports Microsoft SQL Server, SQLite, MySQL and PostgreSQL._
 
 ## Creating the Session Factory
 
