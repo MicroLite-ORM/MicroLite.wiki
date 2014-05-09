@@ -16,10 +16,6 @@ Once MicroLite has been installed, you need to add the connection string for the
 </connectionStrings>
 ```
 
-For Databases other than MS SQL Server, see the [SQL Databases](http://microliteorm.wordpress.com/sql-databases/) page on the blog.
-
-_MicroLite currently supports Microsoft SQL Server, SQLite, MySQL and PostgreSQL._
-
 ## Creating the Session Factory
 
 You then need to configure MicroLite to use the named connection you added to the connection strings section of your app.config/web.config. This should be done in your application entry point (program.cs, global.asax etc):
@@ -40,6 +36,8 @@ static void Main(string[] args)
 ```
 
 The `ISessionFactory` should be created once at start-up and either registered in an IOC container or stored as a static property so that a single instance exists for the lifetime of your application.
+
+MicroLite also supports [PostgreSQL](https://github.com/TrevorPilley/MicroLite/wiki/PostgreSQL), [MySql](https://github.com/TrevorPilley/MicroLite/wiki/MySql) and [SQLite](https://github.com/TrevorPilley/MicroLite/wiki/SQLite).
 
 ## Mapping Classes to Tables
 
