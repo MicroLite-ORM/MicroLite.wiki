@@ -4,7 +4,7 @@ MicroLite is built to work with any version of MySql from 5.5 onwards but requir
 
 ## Installing the Provider
 
-Install the [MySql.Data](http://www.nuget.org/packages/mysql.data) nuget package:
+Install the [MySql.Data](http://www.nuget.org/packages/MySql.Data) nuget package:
 
     Install-Package MySql.Data
 
