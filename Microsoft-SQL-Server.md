@@ -1,6 +1,10 @@
+## Version Support
+
+MicroLite is built to work with any version of Microsoft SQL Server from 2005 onwards and uses the SqlClient provider supplied with the .NET framework.
+
 ## Connection String
 
-Add a named connection string using the SqlClient provider provided with the .NET framework.
+Add a named connection string for your Database specifying the provider name.
 
 ```xml
 <connectionStrings>
@@ -28,3 +32,5 @@ static void Main(string[] args)
     ...
 }
 ```
+
+See the [Getting Started](https://github.com/TrevorPilley/MicroLite/wiki#getting-started) guide for further details on using MicroLite.
