@@ -396,7 +396,7 @@ var query = new SqlQuery(
     new DateTime(1980, 1, 1));
 ```
 
-_Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values). The easiest way to mitigate this is to use the `SqlBuilder.Select("*").From(typeof(Customer))...ToSqlQuery()` see the [SqlBuilder](#sqlbuilder) section for further details_
+_Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values). The easiest way to mitigate this is to use the `SqlBuilder.Select("*").From(typeof(Customer))...ToSqlQuery()` see the [SQL Builder](https://github.com/TrevorPilley/MicroLite/wiki/SQL-Builder) page for further details_
 
 A query which executes a stored procedure. The syntax has been simplified, you just add the parameter names and the values in the order specified in the query text.
 
@@ -447,7 +447,7 @@ It will be worth while reading the following:
 * [SQL Builder](https://github.com/TrevorPilley/MicroLite/wiki/SQL-Builder)
 * [Transactions](https://github.com/TrevorPilley/MicroLite/wiki/Transactions)
 * [Listeners](https://github.com/TrevorPilley/MicroLite/wiki/Listeners)
-* [Type Converters(https://github.com/TrevorPilley/MicroLite/wiki/Type-Converters)
+* [Type Converters](https://github.com/TrevorPilley/MicroLite/wiki/Type-Converters)
 
 There are more advanced topics, discussions and examples on the MicroLite [blog](http://microliteorm.wordpress.com).
 
