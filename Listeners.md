@@ -5,7 +5,7 @@ Some common uses for Listeners are:
 * Auditing records (created by/updated by)
 * Assigning user generated identifier values (e.g. Guids)
 
-There are currently 6 methods defined by the `IListener` interface which are called during write operations:
+There are 6 methods defined by the `IListener` interface which are called during write operations:
 
 ```csharp
 void AfterDelete(object instance, int rowsAffected);
