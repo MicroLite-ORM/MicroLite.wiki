@@ -6,6 +6,12 @@ In order to use the MicroLite ORM framework, you need to reference it in your so
 
 ## Configuring the Connection
 
+MicroLite is built to work with any version of Microsoft SQL Server from 2005 onwards and uses the SqlClient provider supplied with the .NET framework. The example below is for Microsoft SQL Server, however MicroLite also supports other databases:
+
+* [Using PostgreSQL](https://github.com/TrevorPilley/MicroLite/wiki/Using-PostgreSQL)
+* [Using MySql](https://github.com/TrevorPilley/MicroLite/wiki/Using-MySql)
+* [Using SQLite](https://github.com/TrevorPilley/MicroLite/wiki/Using-SQLite)
+
 Once MicroLite has been installed, you need to add the connection string for the database you want to connect to into your app.config/web.config. It should look similar to this (note that the provider name is required):
 
 ```xml
@@ -36,8 +42,6 @@ static void Main(string[] args)
 ```
 
 The `ISessionFactory` should be created once at start-up and either registered in an IOC container or stored as a static property so that a single instance exists for the lifetime of your application.
-
-MicroLite also supports [PostgreSQL](https://github.com/TrevorPilley/MicroLite/wiki/PostgreSQL), [MySql](https://github.com/TrevorPilley/MicroLite/wiki/MySql) and [SQLite](https://github.com/TrevorPilley/MicroLite/wiki/SQLite).
 
 ## Mapping Classes to Tables
 
@@ -367,43 +371,6 @@ if (!updated)
 }
 ```
 
-## Transactions
-
-Transactions are supported within MicroLite using the syntax you will have seen in the examples above:
-
-```csharp
-using (var transaction = session.BeginTransaction())
-{
-    ...
-
-    transaction.Commit();
-}
-```
-
-You may wonder why the read queries are also performed in a transaction. The reason is that if you don't explicitly specify a transaction yourself, the database is going to implicitly create one itself. This adds overhead to the database and also means that if you have multiple reads which are not scoped inside the same transaction, you could get inconsistent results.
-
-### Rollback
-
-You may notice that in all of the examples, we haven't wrapped the call to `.Commit()` in a `try/catch` block with a `transaction.Rollback();` in the `catch` block. This is because MicroLite will automatically rollback the transaction when it is disposed if there is an exception when committing.
-
-Do you need to manually call rollback? Maybe, if you have done some work in a transaction but decide whether to commit or rollback on another condition, you could write something like this:
-
-```csharp
-using (var transaction = session.BeginTransaction())
-{
-    ...
-
-    if (some condition is still true)
-    {
-        transaction.Commit();
-    }
-    else
-    {
-        transaction.Rollback();
-    }
-}
-```
-
 ## Querying
 
 The way to query data from a SQL database is by writing an SQL query. Therefore, MicroLite ORM does not provide any custom query language, OO facade or Linq provider. These always have limitations and ultimately just end up producing SQL anyway. It is always easier and more performant to simply write an SQL statement. 
@@ -469,103 +436,19 @@ or
 var query = CustomerQueries.BornAfter(new DateTime(1980, 1, 1));
 ```
 
-_NOTE: In all queries (including those shown using `SqlBuilder`, the SQL statement (select list, where clause & order by) should always refer to the column names in the table, not the property names if they do not match._
-
-### SqlBuilder
-
-There are times when you need to add additional constraints to a query (e.g. when performing a search on varying input combinations). To make this easier, MicroLite includes a `SqlBuilder` class which can be used to easily build up a query conditionally.
-
-To use the `SqlBuilder`, add a using statement for the namespace it lives in `using MicroLite.Builder;`
-
-You can then write queries as follows:
-
-The basic example shown above:
-
-```csharp
-var query = SqlBuilder.Select("Id", "Forename", "Surname", "DateOfBirth", "CustomerStatusId")
-    .From("Customers")
-    .ToSqlQuery();
-```
-
-The parameterised example shown above:
-
-```csharp
-var query = SqlBuilder.Select("Id", "Forename", "Surname", "DateOfBirth", "CustomerStatusId")
-    .From("Customers")
-    .Where("DateOfBirth").IsGreaterThan(new DateTime(1980, 1, 1))
-    .ToSqlQuery();
-```
-
-A slightly more complex example:
-
-```csharp
-var query = SqlBuilder.Select("Id", "Forename", "Surname", "DateOfBirth", "CustomerStatusId")
-    .From("Customers")
-    .Where("Surname").IsLike("Smith%")
-    .AndWhere("CustomerStatusId").IsEqualTo(CustomerStatus.Current)
-    .OrderByAscending("DateOfBirth")
-    .ToSqlQuery();
-```
-
-If you specify `"*"` as the select list and specify a type, that instructs MicroLite to create a query to select all mapped columns:
-
-```csharp
-var query = SqlBuilder.Select("*").From(typeof(Customer)).ToSqlQuery();
-
-var query = SqlBuilder.Select("*").From(typeof(Customer))
-    .Where("DateOfBirth").IsGreaterThan(new DateTime(1980, 1, 1))
-    .ToSqlQuery();
-```
-
-There are a few things to note and understand about the SqlBuilder.
-
-* The fluent API will return the valid options after each method call, when you have built up the query, call `.ToSqlQuery()` to return the query as an `SqlQuery` (the type shown in the examples above).
-* The parameters are named `@pX` where X is the zero indexed position of the argument value in the argument parameters.
-* Each time we add to the where clause, we start at zero again.
-* We can refer to the same argument value multiple times
-
-    `var customerSurname = !string.IsNullOrEmpty(customerSurnameTextBox.Text) ? customerSurnameTextBox.Text : null;`
-
-    `.Where("Surname LIKE @p0 OR @p0 IS NULL", customerSurname)`
-
-* `.AndWhere()` will AND the criteria, there is also an `.OrWhere()` which will OR the criteria however it is important to understand that these are all appended.
-
-So the following query
-
-```csharp
-.Where("Forename").IsEqualTo("Fred")
-.AndWhere("CustomerStatusId").IsEqualTo(CustomerStatus.Current)
-.OrWhere("CustomerStatusId").IsEqualTo(CustomerStatus.Closed)
-```
-
-would produce the following SQL:
-
-```sql
-WHERE (Forename = @p0) AND (CustomerStatusId = @p1) OR (CustomerStatusId = @p2)
-```
-
-If you wanted to produce
-
-```sql
-WHERE (Forename = @p0) AND (CustomerStatusId = @p1 OR CustomerStatusId = @p2)
-```
-
-you would need to construct the query as follows:
-
-```csharp
-.Where("Forename").IsEqualTo("Fred")
-.AndWhere("CustomerStatusId = @p0 OR CustomerStatusId = @p1", CustomerStatus.Current, CustomerStatus.Closed)
-```
-
-alternatively you could use the `In` feature
-
-```csharp
-.Where("Forename").IsEqualTo("Fred")
-.AndWhere("CustomerStatusId").In(CustomerStatus.Current, CustomerStatus.Closed)
-```
+_NOTE: In all queries the SQL statement should always refer to the column names in the table, not the property names if they do not match._
 
 ## What Next?
 
-Hopefully this page has covered the basics of configuring MicroLite, mapping classes, basic CRUD operations and Querying. There are more advanced topics, discussions and examples on the MicroLite [blog](http://microliteorm.wordpress.com).
+Hopefully this page has covered the basics of configuring MicroLite, mapping classes, basic CRUD operations and Querying.
+
+It will be worth while reading the following:
+
+* [SQL Builder](https://github.com/TrevorPilley/MicroLite/wiki/SQL-Builder)
+* [Transactions](https://github.com/TrevorPilley/MicroLite/wiki/Transactions)
+* [Listeners](https://github.com/TrevorPilley/MicroLite/wiki/Listeners)
+* [Type Converters(https://github.com/TrevorPilley/MicroLite/wiki/Type-Converters)
+
+There are more advanced topics, discussions and examples on the MicroLite [blog](http://microliteorm.wordpress.com).
 
 [![Powered by NDepend](https://github.com/TrevorPilley/MicroLite/raw/master/tools/PoweredByNDependLogo.PNG)](http://ndepend.com/)
