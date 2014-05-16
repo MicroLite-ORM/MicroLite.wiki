@@ -21,7 +21,7 @@ int | int |  |  |  |
 long | bigint |  |  |  |
 float | float, real |  |  |  |
 double | float |  |  |  |
-decimal | decimal(p,s), smallmoney, money, numeric(p,s) |  |  |  |
+decimal | decimal, smallmoney, money, numeric |  |  |  |
 
 ## Text and XML Mapping
 
