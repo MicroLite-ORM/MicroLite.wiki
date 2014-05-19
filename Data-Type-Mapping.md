@@ -1,6 +1,6 @@
 MicroLite supports mapping any .NET primitive type and some complex types to database types. The following table lists the currently supported type mapping:
 
-_MySql, PostgreSQL and SQLite are still TBC_
+_TODO: populate the values for MySql, PostgreSQL and SQLite_
 
 ## Date and Time Mapping
 
