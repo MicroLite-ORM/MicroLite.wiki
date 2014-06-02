@@ -57,4 +57,8 @@ static void Main(string[] args)
 }
 ```
 
+## Additional Notes
+
+* PostgreSQL is very strict around the casing of column names in SQL when the column names are escaped - since MicroLite always escapes column and table names when generating SQL statements, ensure that your mapping is configured correctly.
+
 See the [Getting Started](https://github.com/TrevorPilley/MicroLite/wiki#getting-started) guide for further details on using MicroLite.
