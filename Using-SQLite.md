@@ -57,4 +57,8 @@ static void Main(string[] args)
 }
 ```
 
+## Additional Notes
+
+* SQLite does not support table schemas/namespaces so do not specify a schema name in either attribute or convention based mapping.
+
 See the [Getting Started](https://github.com/TrevorPilley/MicroLite/wiki#getting-started) guide for further details on using MicroLite.
