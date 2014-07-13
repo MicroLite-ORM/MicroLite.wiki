@@ -8,9 +8,11 @@ In order to use the MicroLite ORM framework, you need to reference it in your so
 
 MicroLite is built to work with any version of Microsoft SQL Server from 2005 onwards and uses the SqlClient provider supplied with the .NET framework. The example below is for Microsoft SQL Server, however MicroLite also supports other databases:
 
-* [Using PostgreSQL](https://github.com/TrevorPilley/MicroLite/wiki/Using-PostgreSQL)
+* [Using Firebird](https://github.com/TrevorPilley/MicroLite/wiki/Using-Firebird)
 * [Using MySql](https://github.com/TrevorPilley/MicroLite/wiki/Using-MySql)
+* [Using PostgreSQL](https://github.com/TrevorPilley/MicroLite/wiki/Using-PostgreSQL)
 * [Using SQLite](https://github.com/TrevorPilley/MicroLite/wiki/Using-SQLite)
+* [Using SQL Server CE](https://github.com/TrevorPilley/MicroLite/wiki/Using-SqlServerCE)
 
 Once MicroLite has been installed, you need to add the connection string for the database you want to connect to into your app.config/web.config. It should look similar to this (note that the provider name is required):
 
