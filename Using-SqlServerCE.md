@@ -64,3 +64,5 @@ static void Main(string[] args)
 
 * Applications which use the SqlServerCe provider must be compiled as 32bit
 * When performing paged queries, you must specify an ORDER BY clause (Order by the id if you do not want to order by another column)
+
+See the [Getting Started](https://github.com/TrevorPilley/MicroLite/wiki#getting-started) guide for further details on using MicroLite.
