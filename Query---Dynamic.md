@@ -15,7 +15,7 @@ The `dynamic` keyword can be used with the following methods:
 // Create an ad-hoc query, this could select a number of columns across multiple tables if desired.
 var query = new SqlQuery("SELECT Name, DoB FROM Customers");
 
-// The results of the projection will be an IList<dynamic>
+// Execute the query and return the results.
 var results = session.Fetch<dynamic>(query);
  
 foreach (var item in results)
