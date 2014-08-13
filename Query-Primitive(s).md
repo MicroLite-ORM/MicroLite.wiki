@@ -1,4 +1,4 @@
-## Tuple Queries
+## Primitive Queries
 MicroLite supports returning primitive types, this allows you to specify `string`, `int`, `bool`, `DateTime` etc as the return type and retrieve an instance of that type containing the column value specified in the `SqlQuery`.
 
 Primitive types can be used with the following methods:
