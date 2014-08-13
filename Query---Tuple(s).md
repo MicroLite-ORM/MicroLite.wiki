@@ -27,4 +27,4 @@ foreach (var tuple in results)
 }
 ```
 
-This is supported in MicroLite 5.2 onwards.
+This is supported in MicroLite 5.2 onwards and supports `Tuple<T1>` through to `Tuple<T1, T2, T3, T4, T5, T6, T7>`.
