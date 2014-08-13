@@ -5,7 +5,8 @@ MicroLite includes a `SqlBuilder` class which can be used to easily build up a q
 You can then write queries as follows:
 
 ```csharp
-var query = SqlBuilder.Select("Id", "Forename", "Surname", "DateOfBirth", "CustomerStatusId")
+var query = SqlBuilder
+    .Select("Id", "Forename", "Surname", "DateOfBirth", "CustomerStatusId")
     .From("Customers")
     .ToSqlQuery();
 ```
@@ -13,7 +14,8 @@ var query = SqlBuilder.Select("Id", "Forename", "Surname", "DateOfBirth", "Custo
 The parametrised example shown above:
 
 ```csharp
-var query = SqlBuilder.Select("Id", "Forename", "Surname", "DateOfBirth", "CustomerStatusId")
+var query = SqlBuilder
+    .Select("Id", "Forename", "Surname", "DateOfBirth", "CustomerStatusId")
     .From("Customers")
     .Where("DateOfBirth").IsGreaterThan(new DateTime(1980, 1, 1))
     .ToSqlQuery();
@@ -22,7 +24,8 @@ var query = SqlBuilder.Select("Id", "Forename", "Surname", "DateOfBirth", "Custo
 A slightly more complex example:
 
 ```csharp
-var query = SqlBuilder.Select("Id", "Forename", "Surname", "DateOfBirth", "CustomerStatusId")
+var query = SqlBuilder
+    .Select("Id", "Forename", "Surname", "DateOfBirth", "CustomerStatusId")
     .From("Customers")
     .Where("Surname").IsLike("Smith%")
     .AndWhere("CustomerStatusId").IsEqualTo(CustomerStatus.Current)
