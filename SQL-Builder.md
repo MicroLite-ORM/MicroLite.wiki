@@ -11,7 +11,7 @@ var query = SqlBuilder
     .ToSqlQuery();
 ```
 
-The parametrised example shown above:
+A parametrised example:
 
 ```csharp
 var query = SqlBuilder
@@ -36,16 +36,21 @@ var query = SqlBuilder
 If you specify `"*"` as the select list and specify a type, that instructs MicroLite to create a query to select all mapped columns:
 
 ```csharp
-var query = SqlBuilder.Select("*").From(typeof(Customer)).ToSqlQuery();
+var query = SqlBuilder
+    .Select("*")
+    .From(typeof(Customer))
+    .ToSqlQuery();
 
-var query = SqlBuilder.Select("*").From(typeof(Customer))
+var query = SqlBuilder
+    .Select("*")
+    .From(typeof(Customer))
     .Where("DateOfBirth").IsGreaterThan(new DateTime(1980, 1, 1))
     .ToSqlQuery();
 ```
 
-There are a few things to note and understand about the SqlBuilder.
+There are a few things to note and understand about the `SqlBuilder`.
 
-* The fluent API will return the valid options after each method call, when you have built up the query, call `.ToSqlQuery()` to return the query as an `SqlQuery` (the type shown in the examples above).
+* The fluent API will return the valid options after each method call, when you have built up the query, call `.ToSqlQuery()` to return the query as an `SqlQuery`.
 * The parameters are named `@pX` where X is the zero indexed position of the argument value in the argument parameters.
 * Each time we add to the where clause, we start at zero again.
 * We can refer to the same argument value multiple times
@@ -56,7 +61,7 @@ There are a few things to note and understand about the SqlBuilder.
 
 * `.AndWhere()` will AND the criteria, there is also an `.OrWhere()` which will OR the criteria however it is important to understand that these are all appended.
 
-So the following query
+So the following query:
 
 ```csharp
 .Where("Forename").IsEqualTo("Fred")
@@ -83,7 +88,7 @@ you would need to construct the query as follows:
 .AndWhere("CustomerStatusId = @p0 OR CustomerStatusId = @p1", CustomerStatus.Current, CustomerStatus.Closed)
 ```
 
-alternatively you could use the `In` feature
+alternatively you could use the `In` function which accepts a set of `params` or another `SqlQuery`:
 
 ```csharp
 .Where("Forename").IsEqualTo("Fred")
