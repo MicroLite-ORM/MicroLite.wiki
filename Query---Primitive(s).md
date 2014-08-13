@@ -25,4 +25,4 @@ foreach (var result in results)
 }
 ```
 
-This is supported in MicroLite 5.0 onwards and supports any primitive type.
+This is supported in MicroLite 4.0 onwards and supports any primitive type or any type for which a [Type Converter](https://github.com/TrevorPilley/MicroLite/wiki/Type-Converters) is registered.
