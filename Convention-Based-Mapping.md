@@ -34,6 +34,7 @@ public Func<PropertyInfo, bool> IsIdentifier { get; set; }
 public Func<PropertyInfo, string> ResolveColumnName { get; set; }
 public Func<PropertyInfo, string> ResolveIdentifierColumnName { get; set; }
 public Func<Type, IdentifierStrategy> ResolveIdentifierStrategy { get; set; }
+public Func<PropertyInfo, string> ResolveSequenceName { get; set; }
 public Func<Type, string> ResolveTableName { get; set; }
 public Func<Type, string> ResolveTableSchema { get; set; }
 ```
