@@ -57,4 +57,11 @@ static void Main(string[] args)
 }
 ```
 
+## Supported Identifier Strategies
+
+MicroLite supports the following Identifier Strategies for MySql:
+
+* Assigned
+* DbGenerated (using identity columns) 
+
 See the [Getting Started](https://github.com/TrevorPilley/MicroLite/wiki#getting-started) guide for further details on using MicroLite.
