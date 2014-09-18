@@ -60,6 +60,13 @@ static void Main(string[] args)
 }
 ```
 
+## Supported Identifier Strategies
+
+MicroLite supports the following Identifier Strategies for SqlServerCe:
+
+* Assigned
+* DbGenerated (using identity columns) 
+
 ## Additional Notes
 
 * Applications which use the SqlServerCe provider must be compiled as 32bit
