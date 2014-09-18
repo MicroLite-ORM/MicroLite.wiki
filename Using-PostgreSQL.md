@@ -57,6 +57,13 @@ static void Main(string[] args)
 }
 ```
 
+## Supported Identifier Strategies
+
+MicroLite supports the following Identifier Strategies for Postgre SQL:
+
+* Assigned
+* DbGenerated (using identity columns) 
+
 ## Additional Notes
 
 * PostgreSQL is very strict around the casing of column names in SQL when the column names are escaped - since MicroLite always escapes column and table names when generating SQL statements, ensure that your mapping is configured correctly.
