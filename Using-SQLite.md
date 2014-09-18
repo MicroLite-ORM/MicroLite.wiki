@@ -57,6 +57,13 @@ static void Main(string[] args)
 }
 ```
 
+## Supported Identifier Strategies
+
+MicroLite supports the following Identifier Strategies for SQLite:
+
+* Assigned
+* DbGenerated (using auto increment columns) 
+
 ## Additional Notes
 
 * SQLite does not support table schemas/namespaces so do not specify a schema name in either attribute or convention based mapping.
