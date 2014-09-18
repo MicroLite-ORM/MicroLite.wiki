@@ -53,3 +53,11 @@ To specify the property which maps to the identifier column in the table and the
 [Identifier(IdentifierStrategy.DbGenerated)]
 public int Id { get; set; }
 ```
+
+If you use `IdentifierStrategy.Sequence`, you also need to specify the sequence name:
+
+```csharp
+[Column("CustomerId")]
+[Identifier(IdentifierStrategy.Sequence, "CustomerIdSequence")]
+public int Id { get; set; }
+```
