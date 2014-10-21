@@ -51,7 +51,7 @@ var query = SqlBuilder
 There are a few things to note and understand about the `SqlBuilder`.
 
 * The fluent API will return the valid options after each method call, when you have built up the query, call `.ToSqlQuery()` to return the query as an `SqlQuery`.
-* The parameters are named `@pX` where X is the zero indexed position of the argument value in the argument parameters.
+* The parameters are named `@pn` where `n` is the zero indexed position of the argument value in the argument parameters.
 * Each time we add to the where clause, we start at zero again.
 * We can refer to the same argument value multiple times
 
