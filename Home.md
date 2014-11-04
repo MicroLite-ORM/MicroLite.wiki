@@ -6,44 +6,16 @@ In order to use the MicroLite ORM framework, you need to reference it in your so
 
 ## Configuring the Connection
 
-MicroLite is built to work with any version of Microsoft SQL Server from 2005 onwards and uses the SqlClient provider supplied with the .NET framework. The example below is for Microsoft SQL Server, however MicroLite also supports other databases:
+Once MicroLite has been installed, you need to add the connection string for the database you want to connect to into your app.config/web.config. MicroLite currently supports the following databases, follow the relevant page for the database you use:
 
 * [Using Firebird](https://github.com/TrevorPilley/MicroLite/wiki/Using-Firebird)
+* [Using Microsoft SQL Server](https://github.com/TrevorPilley/MicroLite/wiki/Using-Microsoft-SQL-Server)
 * [Using MySql](https://github.com/TrevorPilley/MicroLite/wiki/Using-MySql)
 * [Using PostgreSQL](https://github.com/TrevorPilley/MicroLite/wiki/Using-PostgreSQL)
 * [Using SQLite](https://github.com/TrevorPilley/MicroLite/wiki/Using-SQLite)
 * [Using SQL Server CE](https://github.com/TrevorPilley/MicroLite/wiki/Using-SqlServerCE)
 
-Once MicroLite has been installed, you need to add the connection string for the database you want to connect to into your app.config/web.config. It should look similar to this (note that the provider name is required):
-
-```xml
-<connectionStrings>
-    <add name="NorthwindDB"
-         connectionString="Data Source=localhost;Initial Catalog=Northwind;Persist Security Info=False;Integrated Security=SSPI;"
-         providerName="System.Data.SqlClient" />
-</connectionStrings>
-```
-
-## Creating the Session Factory
-
-You then need to configure MicroLite to use the named connection you added to the connection strings section of your app.config/web.config. This should be done in your application entry point (program.cs, global.asax etc):
-
-```csharp
-using MicroLite;
-using MicroLite.Configuration;
-
-static void Main(string[] args)
-{
-    var sessionFactory = Configure
-        .Fluently()
-        .ForMsSqlConnection("NorthwindDB")
-        .CreateSessionFactory();
-
-    ...
-}
-```
-
-The `ISessionFactory` should be created once at start-up and either registered in an IOC container or stored as a static property so that a single instance exists for the lifetime of your application.
+The `ISessionFactory` created as a result of calling `Configure.Fluently().ForConnection().CreateSessionFactory()` should be created once at start-up and either registered in an IOC container or stored as a static property so that a single instance exists for the lifetime of your application.
 
 ## Mapping Classes to Tables
 
