@@ -6,8 +6,11 @@ The `dynamic` keyword can be used with the following methods:
 * `ISession.Include.Many<dynamic>();`
 * `ISession.Include.Single<dynamic>(SqlQuery);`
 * `ISession.Fetch<dynamic>();`
+* `ISession.FetchAsync<dynamic>();`
 * `ISession.Paged<dynamic>();`
+* `ISession.PagedAsync<dynamic>();`
 * `ISession.Single<dynamic>(SqlQuery);`
+* `ISession.SingleAsync<dynamic>(SqlQuery);`
 
 ### Example
 
@@ -16,7 +19,7 @@ The `dynamic` keyword can be used with the following methods:
 var query = new SqlQuery("SELECT Name, DoB FROM Customers");
 
 // Execute the query and return the results.
-var results = session.Fetch<dynamic>(query);
+var results = await session.FetchAsync<dynamic>(query);
  
 foreach (var item in results)
 {
