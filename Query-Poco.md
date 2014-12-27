@@ -5,8 +5,11 @@ Pocos can be used with the following methods:
 * `ISession.Include.Many<T>();`
 * `ISession.Include.Single<T>(SqlQuery);`
 * `ISession.Fetch<T>();`
+* `ISession.FetchAsync<T>();`
 * `ISession.Paged<T>();`
+* `ISession.PagedAsync<T>();`
 * `ISession.Single<T>(SqlQuery);`
+* `ISession.SingleAsync<T>(SqlQuery);`
 
 ## Example
 
