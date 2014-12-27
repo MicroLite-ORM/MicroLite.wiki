@@ -6,8 +6,11 @@ The `Tuple` type can be used with the following methods:
 * `ISession.Include.Many<Tuple<T>>();`
 * `ISession.Include.Single<Tuple<T>>(SqlQuery);`
 * `ISession.Fetch<Tuple<T>>();`
+* `ISession.FetchAsync<Tuple<T>>();`
 * `ISession.Paged<Tuple<T>>();`
+* `ISession.PagedAsync<Tuple<T>>();`
 * `ISession.Single<Tuple<T>>(SqlQuery);`
+* `ISession.SingleAsync<Tuple<T>>(SqlQuery);`
 
 ### Example
 
