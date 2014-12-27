@@ -19,7 +19,7 @@ The `dynamic` keyword can be used with the following methods:
 var query = new SqlQuery("SELECT Name, DoB FROM Customers");
 
 // Execute the query and return the results.
-var results = await session.FetchAsync<dynamic>(query);
+var results = session.Fetch<dynamic>(query);
  
 foreach (var item in results)
 {
