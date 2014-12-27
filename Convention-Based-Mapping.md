@@ -32,6 +32,7 @@ public Func<PropertyInfo, bool> AllowUpdate { get; set; }
 public Func<PropertyInfo, bool> Ignore { get; set; }
 public Func<PropertyInfo, bool> IsIdentifier { get; set; }
 public Func<PropertyInfo, string> ResolveColumnName { get; set; }
+public Func<PropertyInfo, DbType> ResolveDbType { get; set; }
 public Func<PropertyInfo, string> ResolveIdentifierColumnName { get; set; }
 public Func<Type, IdentifierStrategy> ResolveIdentifierStrategy { get; set; }
 public Func<PropertyInfo, string> ResolveSequenceName { get; set; }
