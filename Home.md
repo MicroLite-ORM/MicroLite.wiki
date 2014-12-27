@@ -381,7 +381,7 @@ if (!deleted)
 // Asynchronous version:
 bool deleted;
 
-using (var session = sessionFactory.OpenSession())
+using (var session = sessionFactory.OpenAsyncSession())
 {
     using (var transaction = session.BeginTransaction())
     {
