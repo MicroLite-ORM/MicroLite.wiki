@@ -5,26 +5,41 @@ Some common uses for Listeners are:
 * Auditing records (created by/updated by)
 * Assigning user generated identifier values (e.g. Guids)
 
-There are 6 methods defined by the `IListener` interface which are called during write operations:
+There are 3 interfaces provided by MicroLite, each with 2 methods which are called during write operations:
 
 ```csharp
-void AfterDelete(object instance, int rowsAffected);
-void AfterInsert(object instance, object executeScalarResult);
-void AfterUpdate(object instance, int rowsAffected);
-void BeforeDelete(object instance);
-void BeforeInsert(object instance);
-void BeforeUpdate(object instance);
+public interface IDeleteListener
+{
+    void AfterDelete(object instance, int rowsAffected);
+    void BeforeDelete(object instance);
+}
 ```
 
-There is also a `Listener` class which implements each method as `virtual` with no implementation which is more convenient if you only want to implement part of the interface.
+```csharp
+public interface IInsertListener
+{
+    void AfterInsert(object instance, object executeScalarResult);
+    void BeforeInsert(object instance);
+}
+```
+
+```csharp
+public interface IUpdateListener
+{
+    void AfterUpdate(object instance, int rowsAffected);
+    void BeforeUpdate(object instance);
+}
+```
+
+You can create as many listeners as you like implementing all or some of the above interfaces and register them in the appropriate collections.
 
 ## Invocation
 
-The `Listeners` collection acts in the same way as a stack with each item added at the top, keep this in mind if you need your listeners invoked in a specific order.
+The Listener collections act in the same way as a stack with each item added at the top, keep this in mind if you need your listeners invoked in a specific order.
 
 ```csharp
-Listener.Listeners.Add(new Listener1());
-Listener.Listeners.Add(new Listener2()); // Listener2 will be added above Listener1 at the top of the collection
+Listener.InsertListeners.Add(new Listener1());
+Listener.InsertListeners.Add(new Listener2()); // Listener2 will be added above Listener1 at the top of the collection
 ```
 
 For example, when an object is inserted they will be invoked in the following order:
@@ -52,14 +67,17 @@ public interface IAuditable
 }
 ```
 
-Secondly, define an `IListener` which acts upon the interface:
+Secondly, define a listener which acts upon the required interface:
 
 ```csharp
 using MicroLite.Listeners;
 
-public class AuditListener : Listener
+public class AuditListener : IInsertListener, IUpdateListener
 {
-    protected override void BeforeInsert(object instance)
+    public void AfterInsert(object instance, object executeScalarResult) { return; // nothing to do }
+    public void AfterUpdate(object instance, int rowsAffected) { return; // nothing to do }
+
+    public void BeforeInsert(object instance)
     {
         // cast the instance safely in case not all entities implement IAuditable.
         var auditable = instance as IAuditable;
@@ -71,7 +89,7 @@ public class AuditListener : Listener
         }
     }
 
-    protected override void BeforeUpdate(object instance)
+    public void BeforeUpdate(object instance)
     {
         // cast the instance safely in case not all entities implement IAuditable.
         var auditable = instance as IAuditable;
@@ -91,8 +109,11 @@ Lastly, in your application startup:
 using MicroLite.Configuration;
 using MicroLite.Listeners;
 
-// Register the custom AuditListener.
-Listener.Listeners.Add(new AuditListener());
+var auditListener = new AuditListener();
+
+// Register the listener in all relevant collections.
+Listener.InsertListeners.Add(auditListener);
+Listener.UpdateListeners.Add(auditListener);
 
 ...
 
@@ -110,9 +131,11 @@ using System;
 using MicroLite.Listeners;
 using MicroLite.Mapping;
  
-public class GuidListener : Listener
+public class GuidListener : IInsertListener
 {
-    public override void BeforeInsert(object instance)
+    public void AfterInsert(object instance, object executeScalarResult) { return; // nothing to do }
+
+    public void BeforeInsert(object instance)
     {
         var objectInfo = ObjectInfo.For(instance.GetType());
  
@@ -134,7 +157,7 @@ using MicroLite.Configuration;
 using MicroLite.Listeners;
 
 // Register the custom GuidListener.
-Listener.Listeners.Add(new GuidListener());
+Listener.InsertListeners.Add(new GuidListener());
 
 ...
 
