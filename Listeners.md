@@ -76,8 +76,15 @@ using MicroLite.Listeners;
 
 public class AuditListener : IInsertListener, IUpdateListener
 {
-    public void AfterInsert(object instance, object executeScalarResult) { return; // nothing to do }
-    public void AfterUpdate(object instance, int rowsAffected) { return; // nothing to do }
+    public void AfterInsert(object instance, object executeScalarResult)
+    {
+        return; // nothing to do
+    }
+
+    public void AfterUpdate(object instance, int rowsAffected)
+    {
+        return; // nothing to do
+    }
 
     public void BeforeInsert(object instance)
     {
@@ -135,7 +142,10 @@ using MicroLite.Mapping;
  
 public class GuidListener : IInsertListener
 {
-    public void AfterInsert(object instance, object executeScalarResult) { return; // nothing to do }
+    public void AfterInsert(object instance, object executeScalarResult)
+    {
+        return; // nothing to do
+    }
 
     public void BeforeInsert(object instance)
     {
