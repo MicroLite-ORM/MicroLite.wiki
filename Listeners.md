@@ -53,6 +53,8 @@ Listener1.AfterInsert(object instance, object executeScalarResult)
 Listener2.AfterInsert(object instance, object executeScalarResult)
 ```
 
+This allows any custom listeners to be invoked prior to any shipped by MicroLite.
+
 ## Example 1 - Auditing
 
 Firstly, define an interface which exposes the audit properties which can be implemented by any of your classes:
