@@ -55,7 +55,7 @@ Configure.Extensions()
         });
 ```
 
-You do not have to specify a replacement for all functions, just the ones which define the convention you want to change. You can see the default implementations [Here](https://github.com/TrevorPilley/MicroLite/blob/master/MicroLite/Mapping/ConventionMappingSettings.cs#L27).
+You do not have to specify a replacement for all functions, just the ones which define the convention you want to change. You can see the default implementations [Here](https://github.com/TrevorPilley/MicroLite/blob/master/MicroLite/Mapping/ConventionMappingSettings.cs#L30).
 
 ## Inflection
 
