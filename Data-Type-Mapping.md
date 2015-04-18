@@ -8,7 +8,7 @@ _TODO: populate the values for MySql, PostgreSQL and SQLite, SQL CE, Firebird_
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | -------------
 DateTime | date, datetime, datetime2, smalldatetime |  |  |  |  |  |
 DateTimeOffset | datetimeoffset |  |  |  |  |  |
-TimeSpan | time |  |  |  |  |  |
+TimeSpan | bigint |  |  |  |  |  |
 
 ## Numeric Mapping
 
