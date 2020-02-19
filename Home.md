@@ -8,12 +8,12 @@ In order to use the MicroLite ORM framework, you need to reference it in your so
 
 Once MicroLite has been installed, you need to add the connection string for the database you want to connect to into your app.config/web.config. MicroLite currently supports the following databases, follow the relevant page for the database you use:
 
-* [Using Firebird](https://github.com/TrevorPilley/MicroLite/wiki/Using-Firebird)
-* [Using Microsoft SQL Server](https://github.com/TrevorPilley/MicroLite/wiki/Using-Microsoft-SQL-Server)
-* [Using MySql](https://github.com/TrevorPilley/MicroLite/wiki/Using-MySql)
-* [Using PostgreSQL](https://github.com/TrevorPilley/MicroLite/wiki/Using-PostgreSQL)
-* [Using SQLite](https://github.com/TrevorPilley/MicroLite/wiki/Using-SQLite)
-* [Using SQL Server CE](https://github.com/TrevorPilley/MicroLite/wiki/Using-SqlServerCE)
+* [Using Firebird](https://github.com/MicroLite-ORM/MicroLite/wiki/Using-Firebird)
+* [Using Microsoft SQL Server](https://github.com/MicroLite-ORM/MicroLite/wiki/Using-Microsoft-SQL-Server)
+* [Using MySql](https://github.com/TrevorPilley/MicroLite-ORM/wiki/Using-MySql)
+* [Using PostgreSQL](https://github.com/TrevorPilley/MicroLite-ORM/wiki/Using-PostgreSQL)
+* [Using SQLite](https://github.com/TrevorPilley/MicroLite-ORM/wiki/Using-SQLite)
+* [Using SQL Server CE](https://github.com/TrevorPilley/MicroLite-ORM/wiki/Using-SqlServerCE)
 
 The `ISessionFactory` created as a result of calling `Configure.Fluently().ForConnection().CreateSessionFactory()` should be created once at start-up and either registered in an IOC container or stored as a static property so that a single instance exists for the lifetime of your application.
 
@@ -67,9 +67,9 @@ public enum CustomerStatus
 }
 ```
 
-It is easy to alter the conventions to match your own preference, see the [Convention Based Mapping](https://github.com/TrevorPilley/MicroLite/wiki/Convention-Based-Mapping).
+It is easy to alter the conventions to match your own preference, see the [Convention Based Mapping](https://github.com/MicroLite-ORM/MicroLite/wiki/Convention-Based-Mapping).
 
-Attribute Based Mapping is declarative, explicit and more useful for a use with a legacy database where the column names don't easily map to a nice property name (e.g FName or ClntFstNm in the table and Forename in the property). There is a separate page for further details on the [Attribute Based Mapping](https://github.com/TrevorPilley/MicroLite/wiki/Attribute-Based-Mapping).
+Attribute Based Mapping is declarative, explicit and more useful for a use with a legacy database where the column names don't easily map to a nice property name (e.g FName or ClntFstNm in the table and Forename in the property). There is a separate page for further details on the [Attribute Based Mapping](https://github.com/MicroLite-ORM/MicroLite/wiki/Attribute-Based-Mapping).
 
 ## Identifier Strategies
 
@@ -523,7 +523,7 @@ var query = new SqlQuery(
     new DateTime(1980, 1, 1));
 ```
 
-_Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values). The easiest way to mitigate this is to use the `SqlBuilder.Select("*").From(typeof(Customer))...ToSqlQuery()` see the [SQL Builder](https://github.com/TrevorPilley/MicroLite/wiki/SQL-Builder) page for further details_
+_Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values). The easiest way to mitigate this is to use the `SqlBuilder.Select("*").From(typeof(Customer))...ToSqlQuery()` see the [SQL Builder](https://github.com/MicroLite-ORM/MicroLite/wiki/SQL-Builder) page for further details_
 
 A query which executes a stored procedure. The syntax has been simplified, you just add the parameter names and the values in the order specified in the query text.
 
@@ -571,11 +571,9 @@ Hopefully this page has covered the basics of configuring MicroLite, mapping cla
 
 It will be worth while reading the following:
 
-* [SQL Builder](https://github.com/TrevorPilley/MicroLite/wiki/SQL-Builder)
-* [Transactions](https://github.com/TrevorPilley/MicroLite/wiki/Transactions)
-* [Listeners](https://github.com/TrevorPilley/MicroLite/wiki/Listeners)
-* [Type Converters](https://github.com/TrevorPilley/MicroLite/wiki/Type-Converters)
+* [SQL Builder](https://github.com/MicroLite-ORM/MicroLite/wiki/SQL-Builder)
+* [Transactions](https://github.com/MicroLite-ORM/MicroLite/wiki/Transactions)
+* [Listeners](https://github.com/MicroLite-ORM/MicroLite/wiki/Listeners)
+* [Type Converters](https://github.com/MicroLite-ORM/MicroLite/wiki/Type-Converters)
 
 There are more advanced topics, discussions and examples on the MicroLite [blog](http://microliteorm.wordpress.com).
-
-[![Powered by NDepend](https://github.com/TrevorPilley/MicroLite/raw/master/tools/PoweredByNDependLogo.PNG)](http://ndepend.com/)
