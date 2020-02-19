@@ -2,6 +2,8 @@
 
 MicroLite is built to work with any version of SQL Server Compact Edition from 4.0 onwards but requires Microsoft.SqlServer.Compact to be installed as the .NET framework does not ship a native provider for SqlServerCe.
 
+**Support for SQL Server Compact Edition is being removed in MicroLite 7.0**
+
 ## Installing the Provider
 
 Install the [Microsoft.SqlServer.Compact](http://www.nuget.org/packages/Microsoft.SqlServer.Compact) nuget package:
