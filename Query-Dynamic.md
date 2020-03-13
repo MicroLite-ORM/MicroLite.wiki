@@ -1,15 +1,12 @@
 ## Dynamic Queries
-MicroLite supports returning dynamic results (in the .NET 4.0+ builds), this allows you to specify `dynamic` as the return type and retrieve an object which has only the properties specified in the `SqlQuery`.
+MicroLite supports returning dynamic results, this allows you to specify `dynamic` as the return type and retrieve an object which has only the properties specified in the `SqlQuery`.
 
 The `dynamic` keyword can be used with the following methods:
 
 * `ISession.Include.Many<dynamic>();`
 * `ISession.Include.Single<dynamic>(SqlQuery);`
-* `ISession.Fetch<dynamic>();`
 * `ISession.FetchAsync<dynamic>();`
-* `ISession.Paged<dynamic>();`
 * `ISession.PagedAsync<dynamic>();`
-* `ISession.Single<dynamic>(SqlQuery);`
 * `ISession.SingleAsync<dynamic>(SqlQuery);`
 
 ### Example
