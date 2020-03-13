@@ -4,11 +4,8 @@ Pocos can be used with the following methods:
 
 * `ISession.Include.Many<T>();`
 * `ISession.Include.Single<T>(SqlQuery);`
-* `ISession.Fetch<T>();`
 * `ISession.FetchAsync<T>();`
-* `ISession.Paged<T>();`
 * `ISession.PagedAsync<T>();`
-* `ISession.Single<T>(SqlQuery);`
 * `ISession.SingleAsync<T>(SqlQuery);`
 
 ## Example
@@ -27,7 +24,7 @@ var sqlQuery = new SqlQuery(
     "SELECT Name, Age FROM Customer WHERE CustomerId = @p0",
     1024);
  
-var customerSummary = session.Single<CustomerSummary>(sqlQuery);
+var customerSummary = await session.SingleAsync<CustomerSummary>(sqlQuery);
  
 Console.WriteLine(customerSummary.Name);
 Console.WriteLine(customerSummary.Age);
