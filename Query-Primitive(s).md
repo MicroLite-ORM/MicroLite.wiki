@@ -5,11 +5,8 @@ Primitive types can be used with the following methods:
 
 * `ISession.Include.Many<T>();`
 * `ISession.Include.Single<T>(SqlQuery);`
-* `ISession.Fetch<T>();`
 * `ISession.FetchAsync<T>();`
-* `ISession.Paged<T>();`
 * `ISession.PagedAsync<T>();`
-* `ISession.Single<T>(SqlQuery);`
 * `ISession.SingleAsync<T>(SqlQuery);`
 
 ### Example
@@ -19,7 +16,7 @@ Primitive types can be used with the following methods:
 var query = new SqlQuery("SELECT DoB FROM Customers");
 
 // Execute the query and return the results.
-var results = session.Fetch<DateTime>(query);
+var results = await session.FetchAsync<DateTime>(query);
  
 foreach (var result in results)
 {
