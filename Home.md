@@ -13,7 +13,6 @@ Once MicroLite has been installed, you need to add the connection string for the
 * [Using MySql](https://github.com/TrevorPilley/MicroLite-ORM/wiki/Using-MySql)
 * [Using PostgreSQL](https://github.com/TrevorPilley/MicroLite-ORM/wiki/Using-PostgreSQL)
 * [Using SQLite](https://github.com/TrevorPilley/MicroLite-ORM/wiki/Using-SQLite)
-* [Using SQL Server CE](https://github.com/TrevorPilley/MicroLite-ORM/wiki/Using-SqlServerCE)
 
 The `ISessionFactory` created as a result of calling `Configure.Fluently().ForConnection().CreateSessionFactory()` should be created once at start-up and either registered in an IOC container or stored as a static property so that a single instance exists for the lifetime of your application.
 
@@ -91,19 +90,15 @@ To ensure that all resources and connections are properly cleaned up, ensure tha
 
 An `ISession` or `IReadOnlySession` is opened via the `ISessionFactory`:
 
-_As of MicroLite 6.0, the .NET 4.5 build includes an `IAsyncSession` and `IAsyncReadOnlySession` which offer `async` versions of the API listed below_
 
 ```csharp
-var session = sessionFactory.OpenSession(); // .NET 3.5+ returns an ISession
-var session = sessionFactory.OpenAsyncSession(); // .NET 4.5+ returns an IAsyncSession
-
-var session = sessionFactory.OpenReadOnlySession(); // .NET 3.5+ returns an IReadOnlySession
-var session = sessionFactory.OpenAsyncReadOnlySession(); // .NET 4.5+ returns an IAsyncReadOnlySession
+var session = sessionFactory.OpenSession(); // returns an ISession
+var session = sessionFactory.OpenReadOnlySession(); // returns an IReadOnlySession
 ```
 
 ### Read Operations (Available via both `ISession` and `IReadOnlySession`)
 
-#### Fetch / FetchAsync
+#### FetchAsync
 
 Fetch returns the results of the query in an `IList<T>`.
 
@@ -121,27 +116,9 @@ An example of where using `Paged` is more appropriate:
 _Note - Objects will be populated based upon the values in the select list which allows you to choose which properties are populated, however take care if you then want to issue an update based upon a partially read object as it could result in data loss (e.g. nulling or zeroing existing values). The easiest way to mitigate this is to use the `SqlBuilder.Select("*").From(typeof(Customer))...ToSqlQuery()` see the [SqlBuilder](#sqlbuilder) section for further details_
 
 ```csharp
-// Synchronous version:
 IList<Customer> customers;
 
 using (var session = sessionFactory.OpenSession())
-{
-    using (var transaction = session.BeginTransaction())
-    {
-        var query = new SqlQuery("SELECT [Id], [Forename], [Surname], [DateOfBirth], [CustomerStatusId] FROM [Customers]");
-
-        customers = session.Fetch<Customer>(query);
-
-        transaction.Commit();
-    }
-}
-```
-
-```csharp
-// Asynchronous version:
-IList<Customer> customers;
-
-using (var session = sessionFactory.OpenAsyncSession())
 {
     using (var transaction = session.BeginTransaction())
     {
@@ -154,34 +131,16 @@ using (var session = sessionFactory.OpenAsyncSession())
 }
 ```
 
-#### Paged / PagedAsync
+#### PagedAsync
 
 Paged will take an `SqlQuery` and rewrite it so that you can easily page queries. Paged supports WHERE and ORDER BY clauses when generating the paged query. Since Paged will always return a subset of the full result set, it is ideally suited for searching. There are 2 supported paging modes, `PagingOptions.ForPage(page, resultsPerPage)` and `PagingOptions.SkipTake(skip, take)` to allow for simple and flexible paging.
 
 _Note - As with Fetch, the objects returned will be populated based upon the values in the select criteria._
 
 ```csharp
-// Synchronous version:
 PagedResult<Customer> result;
 
 using (var session = sessionFactory.OpenSession())
-{
-    using (var transaction = session.BeginTransaction())
-    {
-        var query = new SqlQuery("SELECT [Id], [Forename], [Surname], [DateOfBirth], [CustomerStatusId] FROM [Customers]");
-
-        result = session.Paged<Customer>(query, PagingOptions.ForPage(page: 1, resultsPerPage: 25));
-
-        transaction.Commit();
-    }
-}
-```
-
-```csharp
-// Asynchronous version:
-PagedResult<Customer> result;
-
-using (var session = sessionFactory.OpenAsyncSession())
 {
     using (var transaction = session.BeginTransaction())
     {
@@ -204,35 +163,14 @@ The result object is a `PagedResult<T>` which provides the following properties.
 * TotalPages - This is the number of pages based upon the current number of results per page.
 * TotalResults - This is the total number of results available.
 
-#### Single / SingleAsync
+#### SingleAsync
 
 Single will result in a select statement being generated, it will include all mapped columns and filter against the identifier value. It will return either an object populated with the values found for the supplied identifier or null if no record is found with the identifier value.
 
 ```csharp
-// Synchronous version:
 Customer customer;
 
 using (var session = sessionFactory.OpenSession())
-{
-    using (var transaction = session.BeginTransaction())
-    {
-        customer = session.Single<Customer>(12353);
-
-        transaction.Commit();
-    }
-}
-
-if (customer == null)
-{
-    // No customer found with id 12353.
-}
-```
-
-```csharp
-// Asynchronous version:
-Customer customer;
-
-using (var session = sessionFactory.OpenAsyncSession())
 {
     using (var transaction = session.BeginTransaction())
     {
@@ -255,7 +193,7 @@ var query = new SqlQuery(
     "SELECT * FROM Customers WHERE Surname = @p0 AND CustomerStatusId = @p1",
     "Flintstone", CustomerStatus.Current);
 
-customer = session.Single<Customer>(query);
+customer = await session.SingleAsync<Customer>(query);
 ```
 
 #### Include
@@ -272,8 +210,8 @@ using (var session = sessionFactory.OpenSession())
 {
     using (var transaction = session.BeginTransaction())
     {
-        customer = session.Single<Customer>(12353);
-        invoices = session.Fetch<Invoice>(new SqlQuery("SELECT * FROM Invoice WHERE CustomerId = @p0", 12353));
+        customer = await session.SingleAsync<Customer>(12353);
+        invoices = await session.FetchAsync<Invoice>(new SqlQuery("SELECT * FROM Invoice WHERE CustomerId = @p0", 12353));
 
         transaction.Commit();
     }
@@ -295,7 +233,7 @@ using (var session = sessionFactory.OpenSession())
         var includeInvoices = session.Include.Many<Invoice>(new SqlQuery("SELECT * FROM Invoice WHERE CustomerId = @p0", 12353));
 
         // Load the customer, this will trigger all the include queries to be executed.
-        customer = session.Single<Customer>(12353);
+        customer = await session.SingleAsync<Customer>(12353);
 
         // Then access the values from the IIncludeMany<T>
         invoices = includeInvoices.Values;
@@ -307,37 +245,16 @@ using (var session = sessionFactory.OpenSession())
 
 View the [Includes](http://microliteorm.wordpress.com/2012/09/20/microlite-2-0-includes/) blog post where the feature was introduced for further information.
 
-### Write Operations (Only available via an `ISession`/`IAsyncSession`)
+### Write Operations (Only available via an `ISession`)
 
-#### Delete / DeleteAsync
+#### DeleteAsync
 
 To delete an object you have already loaded as an object instance, you can pass the object to the delete method. Delete returns a boolean value indicating whether the record was deleted successfully or not. If you choose to do so, you can act upon this to inform the user whether the delete was successful.
 
 ```csharp
-// Synchronous version:
 bool deleted;
 
 using (var session = sessionFactory.OpenSession())
-{
-    using (var transaction = session.BeginTransaction())
-    {
-        deleted = session.Delete(customer);
-
-        transaction.Commit();
-    }
-}
-
-if (!deleted)
-{
-    // Inform the user.
-}
-```
-
-```csharp
-// Asynchronous version:
-bool deleted;
-
-using (var session = sessionFactory.OpenAsyncSession())
 {
     using (var transaction = session.BeginTransaction())
     {
@@ -358,30 +275,9 @@ This will result in a SQL statement being generated to delete the row from the t
 Alternatively, if you know the type and identifier - you can delete the record without first having to read the object.
 
 ```csharp
-// Synchronous version:
 bool deleted;
 
 using (var session = sessionFactory.OpenSession())
-{
-    using (var transaction = session.BeginTransaction())
-    {
-        deleted = session.Advanced.Delete(typeof(Customer)), 12345);
-
-        transaction.Commit();
-    }
-}
-
-if (!deleted)
-{
-    // Inform the user.
-}
-```
-
-```csharp
-// Asynchronous version:
-bool deleted;
-
-using (var session = sessionFactory.OpenAsyncSession())
 {
     using (var transaction = session.BeginTransaction())
     {
@@ -397,12 +293,11 @@ if (!deleted)
 }
 ```
 
-#### Insert / InsertAsync
+#### InsertAsync
 
 Insert is used to insert a record into the database table that a class is mapped to, pushing the property values into the correct columns.
 
 ```csharp
-// Synchronous version:
 var customer = new Customer
 {
     DateOfBirth = DateTime.Today,
@@ -412,28 +307,6 @@ var customer = new Customer
 };
 
 using (var session = sessionFactory.OpenSession())
-{
-    using (var transaction = session.BeginTransaction())
-    {
-        session.Insert(customer);
-        // customer.Id will now be set to the value generated by the database when the record was inserted.
-       
-        transaction.Commit();
-    }
-}
-```
-
-```csharp
-// Asynchronous version:
-var customer = new Customer
-{
-    DateOfBirth = DateTime.Today,
-    Forename = "Fred",
-    Surname = "Flintstone",
-    Status = CustomerStatus.Current
-};
-
-using (var session = sessionFactory.OpenAsyncSession())
 {
     using (var transaction = session.BeginTransaction())
     {
@@ -448,38 +321,14 @@ using (var session = sessionFactory.OpenAsyncSession())
 * If you are using the `DbGenerated` strategy, the identifier value on the object will be updated.
 * If you are using the `Assigned` strategy, you should specify the identifier before inserting.
 
-#### Update / UpdateAsync
+#### UpdateAsync
 
 Update is used to update the values in the database table that a class is mapped to.
 
 ```csharp
-// Synchronous version:
 bool updated;
 
 using (var session = sessionFactory.OpenSession())
-{
-    using (var transaction = session.BeginTransaction())
-    {
-        var customer = session.Single<Customer>(12354);
-        customer.Status = CustomerStatus.Closed;
-
-        updated = session.Update(customer);
-
-        transaction.Commit();
-    }
-}
-
-if (!updated)
-{
-    // Inform the user.
-}
-```
-
-```csharp
-// Asynchronous version:
-bool updated;
-
-using (var session = sessionFactory.OpenAsyncSession())
 {
     using (var transaction = session.BeginTransaction())
     {
