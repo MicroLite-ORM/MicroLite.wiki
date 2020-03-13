@@ -102,7 +102,7 @@ var session = sessionFactory.OpenReadOnlySession(); // returns an IReadOnlySessi
 
 Fetch returns the results of the query in an `IList<T>`.
 
-Since this could result in a large number of objects being returned, it is suggested that `Fetch` is used to retrieve associated data rather than searching.
+Since this could result in a large number of objects being returned, it is suggested that `FetchAsync` is used to retrieve associated data rather than searching.
 
 The following are examples of cases where using `Fetch` is appropriate:
 
@@ -198,7 +198,7 @@ customer = await session.SingleAsync<Customer>(query);
 
 #### Include
 
-Each call to `Fetch`, `Paged` or `Single` will result in a round trip to the database which means that if you make 2 or more queries in a single piece of code, you can make multiple round trips which introduce more network latency into the time taken to run that piece of code.
+Each call to `FetchAsync`, `PagedAsync` or `SingleAsync` will result in a round trip to the database which means that if you make 2 or more queries in a single piece of code, you can make multiple round trips which introduce more network latency into the time taken to run that piece of code.
 
 For example, if we want to list a customer and all their invoices, we would usually write something like this:
 
@@ -235,10 +235,10 @@ using (var session = sessionFactory.OpenSession())
         // Load the customer, this will trigger all the include queries to be executed.
         customer = await session.SingleAsync<Customer>(12353);
 
+        transaction.Commit();
+
         // Then access the values from the IIncludeMany<T>
         invoices = includeInvoices.Values;
-
-        transaction.Commit();
     }
 }
 ```
