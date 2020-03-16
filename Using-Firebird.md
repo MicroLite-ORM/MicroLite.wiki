@@ -64,7 +64,7 @@ static void Main(string[] args)
 
 ## Supported Identifier Strategies
 
-MicroLite supports the following Identifier Strategies for SqlServerCe:
+MicroLite supports the following Identifier Strategies for Firebird:
 
 * Assigned
 * DbGenerated (when using an ON INSERT trigger to set the primary key)
