@@ -1,6 +1,6 @@
 ## Version Support
 
-MicroLite is built to work with any version of MySql from 5.5 onwards but requires MySql.Data to be installed as the .NET framework does not ship a native provider for MySql.
+MicroLite is built to work with any version of MySQL from 5.5 onwards but requires MySql.Data to be installed as the .NET framework does not ship a native provider for MySQL.
 
 ## Installing the Provider
 
@@ -59,7 +59,7 @@ static void Main(string[] args)
 
 ## Supported Identifier Strategies
 
-MicroLite supports the following Identifier Strategies for MySql:
+MicroLite supports the following Identifier Strategies for MySQL:
 
 * Assigned
 * DbGenerated (using identity columns) 
